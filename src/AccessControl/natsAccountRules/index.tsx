@@ -175,7 +175,6 @@ function NatsAccountRules() {
         handleRowClick(found);
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ruleName, rules]);
 
   const refreshFunctions = React.useMemo(() => {

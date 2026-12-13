@@ -472,6 +472,8 @@ function TopologyGraphInner({
       savedPositionsRef.current,
       computed,
     );
+    // positionsSeed is bumped to re-read the saved positions after a reset.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [nodes, connections, layer, positionsSeed]);
 
   const graphInput = useMemo(

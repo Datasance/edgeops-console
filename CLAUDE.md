@@ -20,7 +20,7 @@ docs/user-guide/            user guide
 - Node: `.nvmrc` (24). Install with `npm install --legacy-peer-deps`.
 - Develop: `npm run start-dev` (port 3000; login at `/#/login`).
 - Build: `npm run build:datasance` or `npm run build:iofog`; `npm run preview` serves the last build.
-- Gates (CI): `npm run lint`, `npm test` (Vitest), `npx better-npm-audit audit -p`.
+- Gates (CI): `npm run lint` (ESLint 9, `eslint.config.mjs`), `npm test` (Vitest), `npx better-npm-audit audit` (all dependencies, dev included).
 
 ## Rules
 
