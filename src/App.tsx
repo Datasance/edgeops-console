@@ -36,7 +36,6 @@ import {
   tryConsumeOAuthCallbackFromLocation,
   useAuth,
 } from "./auth";
-import "immutable";
 import "@xterm/xterm/css/xterm.css";
 
 function LoginShell() {

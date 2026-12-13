@@ -252,13 +252,13 @@ export default function AppSidebar({
             <div className="flex justify-center items-center text-white text-xs space-x-8">
               <span
                 className="cursor-pointer underline"
-                onClick={() => window.open(DOCS_URL, "_blank")}
+                onClick={() => window.open(DOCS_URL, "_blank", "noopener,noreferrer")}
               >
                 Docs
               </span>
               <span
                 className="cursor-pointer underline"
-                onClick={() => window.open(GITHUB_URL, "_blank")}
+                onClick={() => window.open(GITHUB_URL, "_blank", "noopener,noreferrer")}
               >
                 GitHub
               </span>
@@ -270,7 +270,7 @@ export default function AppSidebar({
               </span>
               <span
                 className="cursor-pointer underline"
-                onClick={() => window.open(LICENSE_URL, "_blank")}
+                onClick={() => window.open(LICENSE_URL, "_blank", "noopener,noreferrer")}
               >
                 License
               </span>
@@ -284,7 +284,7 @@ export default function AppSidebar({
         ) : null}
         <span
           className="text-white text-xs text-center cursor-pointer"
-          onClick={() => window.open("https://datasance.com/", "_blank")}
+          onClick={() => window.open("https://datasance.com/", "_blank", "noopener,noreferrer")}
         >
           © {new Date().getFullYear()} Datasance
         </span>

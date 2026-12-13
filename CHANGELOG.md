@@ -8,8 +8,19 @@ Releases before 1.1.0 are in the git tags and their commit history.
 
 ## [Unreleased]
 
+### Security
+
+- React Router updated to 7.18.7 to fix advisories GHSA-x8j4-g9rr-8j87, GHSA-7m2v-44vx-v55w, GHSA-qhgm-jj2j-75wj, GHSA-mjj8-rxh9-q8f5, GHSA-8wpx-2pj4-ggvx and GHSA-2rq8-3rm6-2w8f.
+- The console no longer loads Leaflet from unpkg.com or fonts from Google Fonts. Everything it needs to start is now in the build, so it works on air-gapped sites and does not send the user's IP address to third parties. Map tiles still come from OpenStreetMap.
+- Links that open in a new tab (docs, GitHub, licence) no longer give the new page access to the console window.
+
+### Fixed
+
+- The ioFog flavour shows the ioFog wordmark on the sign-in pages, not the logomark.
+
 ### Changed
 
+- Datasance flavour: the licence link now points to https://datasance.com/eula.
 - The user guide in `docs/user-guide/` now follows the docs contract: front matter, CommonMark, a `docs/docs.yaml` manifest, action icons as SVG files, and screenshots under 300 KB each. The docs site imports it from this repo.
 
 ### Added

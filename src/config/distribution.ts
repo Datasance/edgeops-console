@@ -1,6 +1,6 @@
 import datasanceLogomark from "../assets/branding/datasance/wordmark.svg";
 import iofogLogomark from "../assets/branding/iofog/logomark.svg";
-import iofogWordmark from "../assets/branding/iofog/logomark.svg";
+import iofogWordmark from "../assets/branding/iofog/wordmarkWithWhiteText.svg";
 
 export type Distribution = "datasance" | "iofog";
 
@@ -39,4 +39,4 @@ export const GITHUB_URL =
 export const LICENSE_URL =
   DISTRIBUTION === "iofog"
     ? "https://www.eclipse.org/legal/epl-2.0/"
-    : "https://datasance.com/EULA.pdf";
+    : "https://datasance.com/eula";
