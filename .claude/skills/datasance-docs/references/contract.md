@@ -123,6 +123,9 @@ Pages never type a release number in prose. During a release the number changes 
   | `{{PLATFORM_TRAIN}}` | Platform release, for example the Controller and potctl train |
   | `{{EDGELET_VERSION}}` | Edgelet release |
   | `{{OPERATOR_CHART_VERSION}}` | Operator Helm chart release |
+  | `{{ONNX_VERSION}}` | ONNX inference server engine release (git tag `v<version>`) |
+  | `{{ONNX_DASHBOARD_VERSION}}` | ONNX inference server dashboard release (git tag `dashboard/v<version>`) |
+  | `{{ONNX_RUNTIME_VERSION}}` | ONNX Runtime inside the engine images, the `ort` token of the image tag |
 
   A component that needs its own variable asks for it in the docs repo first. Don't invent one.
 - In prose, say "the current release", or name the minor line ("v3.9") when the difference matters, and link to the support matrix for exact numbers.
