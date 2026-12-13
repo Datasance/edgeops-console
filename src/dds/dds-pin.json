@@ -1,0 +1,62 @@
+{
+  "repository": "Datasance/dds",
+  "commit": "9632d5bb9c6e962f4b6144ec8a1b32a16fa2fbfe",
+  "files": {
+    "src/dds/tokens.css": {
+      "from": "tokens/tokens.css",
+      "sha256": "109d04639f0392ffba77be15bed03140fcc827f7dd5693dfe459033d402a362f"
+    },
+    "src/dds/dds.css": {
+      "from": "components/dds.css",
+      "sha256": "4b9ba89f7a7610a219f54430bed0f4681b7ece643c2a3bfbce0d11def529ddcd"
+    },
+    "src/dds/fonts/Geist-Variable.woff2": {
+      "from": "diagrams/archify/fonts/Geist-Variable.woff2",
+      "sha256": "3626eba547294501c8a4d662c7d9ea3b49734409a4c5a1ccf12fa86429b1687e"
+    },
+    "src/dds/fonts/GeistMono-Variable.woff2": {
+      "from": "diagrams/archify/fonts/GeistMono-Variable.woff2",
+      "sha256": "5d93ee62680bbec1abc5405c2658311f9396f6f9a821ef8551ec463887e600d4"
+    },
+    "src/dds/fonts/OFL.txt": {
+      "from": "diagrams/archify/fonts/OFL.txt",
+      "sha256": "930853ee1daa68554d9e35c8a9175affb74f699fad9a5da6ee5ebe76379d9137"
+    },
+    "src/assets/branding/datasance/cairn-dark.svg": {
+      "from": "logo/symbol/cairn-dark.svg",
+      "sha256": "3777a4aec24d0efceecd7803d2aff8a81c5bf7f2ce108ea95daeba776533f545"
+    },
+    "src/assets/branding/datasance/cairn-light.svg": {
+      "from": "logo/symbol/cairn.svg",
+      "sha256": "65d301288ab3d771a1c59ffdb2c592eea7600d1ec42a84898fab158345e1fc1b"
+    },
+    "src/assets/branding/datasance/datasance-horizontal-dark.svg": {
+      "from": "logo/lockups/datasance/datasance-horizontal-dark.svg",
+      "sha256": "6f316146dc02d000b32936db366774de81b64e8eb5196acf5fd349edc328dedd"
+    },
+    "src/assets/branding/datasance/datasance-horizontal-light.svg": {
+      "from": "logo/lockups/datasance/datasance-horizontal-light.svg",
+      "sha256": "215fd9ff6038b81ae20b80d046b0cf149254c97764833e46c11004bf8f379522"
+    },
+    "public/branding/datasance/favicon.ico": {
+      "from": "logo/favicon/favicon.ico",
+      "sha256": "5e4f859e031f52873f4ba3a860c533a5b2d93f6b5ce3be146526b25d64a01b94"
+    },
+    "public/branding/datasance/favicon.svg": {
+      "from": "logo/favicon/favicon.svg",
+      "sha256": "3471a8832c7d00348c378f9070afb0f9c1b0bd9ee00873eab8b84ad581fcbeab"
+    },
+    "public/branding/datasance/apple-touch-icon.png": {
+      "from": "logo/favicon/apple-touch-icon.png",
+      "sha256": "f37c52bd5113b22e5dae000337f12493547267b0e6a6a437f527c7fa1caa0473"
+    },
+    "public/branding/datasance/icon-192.png": {
+      "from": "logo/favicon/icon-192.png",
+      "sha256": "ac32bae916ea45b7e62784c4f31d16ac1b2fa266521720096383fdb82515cd14"
+    },
+    "public/branding/datasance/icon-512.png": {
+      "from": "logo/favicon/icon-512.png",
+      "sha256": "fa03c22f66ad3148cbe12b2624293e51a4a707eeb36167c055f0769fa7b4e824"
+    }
+  }
+}

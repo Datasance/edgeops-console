@@ -1,4 +1,89 @@
 @import "tailwindcss";
+/* dds: Datasance Design System, vendored by scripts/dds/sync-dds.mjs */
+@import "../dds/tokens.css";
+@import "../dds/dds.css";
+
+@font-face {
+  font-family: "Geist";
+  src: url("../dds/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../dds/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*
+ * dds tokens as Tailwind utilities: bg-ds-surface, text-ds-text-muted,
+ * border-ds-border and so on. They follow the theme set on <html data-theme>.
+ * Screens move from the old gray-* classes to these in later waves.
+ */
+@theme inline {
+  --font-sans: var(--ds-font-sans);
+  --font-mono: var(--ds-font-mono);
+
+  --color-ds-bg: var(--ds-bg);
+  --color-ds-bg-subtle: var(--ds-bg-subtle);
+  --color-ds-surface: var(--ds-surface);
+  --color-ds-surface-raised: var(--ds-surface-raised);
+  --color-ds-border: var(--ds-border);
+  --color-ds-border-strong: var(--ds-border-strong);
+  --color-ds-border-input: var(--ds-border-input);
+  --color-ds-text: var(--ds-text);
+  --color-ds-text-muted: var(--ds-text-muted);
+  --color-ds-text-subtle: var(--ds-text-subtle);
+  --color-ds-text-on-brand: var(--ds-text-on-brand);
+  --color-ds-brand: var(--ds-brand);
+  --color-ds-brand-hover: var(--ds-brand-hover);
+  --color-ds-accent: var(--ds-accent);
+  --color-ds-accent-strong: var(--ds-accent-strong);
+  --color-ds-link: var(--ds-link);
+  --color-ds-focus: var(--ds-focus);
+  --color-ds-selected-bg: var(--ds-selected-bg);
+  --color-ds-success: var(--ds-success);
+  --color-ds-success-bg: var(--ds-success-bg);
+  --color-ds-warning: var(--ds-warning);
+  --color-ds-warning-bg: var(--ds-warning-bg);
+  --color-ds-error: var(--ds-error);
+  --color-ds-error-bg: var(--ds-error-bg);
+  --color-ds-info: var(--ds-info);
+  --color-ds-info-bg: var(--ds-info-bg);
+  --color-ds-edge-ai: var(--ds-edge-ai);
+  --color-ds-edge-ai-bg: var(--ds-edge-ai-bg);
+  --color-ds-code-bg: var(--ds-code-bg);
+  --color-ds-code-text: var(--ds-code-text);
+
+  --radius-ds-sm: var(--ds-radius-sm);
+  --radius-ds-md: var(--ds-radius-md);
+  --radius-ds-lg: var(--ds-radius-lg);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--ds-font-sans);
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--ds-font-mono);
+  }
+}
 
 @layer utilities {
   .sidebar-nav-scroll::-webkit-scrollbar {

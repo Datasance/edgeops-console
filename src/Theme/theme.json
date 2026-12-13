@@ -1,32 +1,51 @@
 {
   "palette": {
+    "mode": "dark",
     "common": {
-      "black": "#000",
-      "white": "#fff"
+      "black": "#001426",
+      "white": "#FFFFFF"
     },
     "background": {
-      "paper": "#fff",
-      "default": "rgba(250, 252, 255, 1)"
+      "paper": "#0F1D2B",
+      "default": "#001426"
     },
     "primary": {
-      "main": "#26D6F1",
-      "contrastText": "#fff"
+      "main": "#48B9B3",
+      "contrastText": "#001426"
     },
     "secondary": {
-      "main": "rgba(255, 88, 93, 1)",
-      "contrastText": "#fff"
+      "main": "#88D2CE",
+      "contrastText": "#001426"
     },
     "error": {
-      "light": "#e57373",
-      "main": "#f44336",
-      "dark": "#d32f2f",
-      "contrastText": "#fff"
+      "light": "#FFA89E",
+      "main": "#FF7266",
+      "dark": "#E94740",
+      "contrastText": "#001426"
     },
+    "warning": {
+      "main": "#D79626",
+      "contrastText": "#001426"
+    },
+    "success": {
+      "main": "#61BC77",
+      "contrastText": "#001426"
+    },
+    "info": {
+      "main": "#52A9FE",
+      "contrastText": "#001426"
+    },
+    "divider": "#22344A",
     "text": {
-      "primary": "#506279",
-      "secondary": "rgba(87, 104, 125, 1)",
-      "disabled": "rgba(172, 181, 198, 1)",
-      "hint": "rgba(87, 104, 125, 1)"
+      "primary": "#F6F7F8",
+      "secondary": "#BFC3C8",
+      "disabled": "#A0A5AC"
     }
+  },
+  "typography": {
+    "fontFamily": "'Geist', system-ui, sans-serif"
+  },
+  "shape": {
+    "borderRadius": 8
   }
 }

@@ -2,12 +2,7 @@ import CssBaseline from "@mui/material/CssBaseline";
 import { HTML5Backend } from "react-dnd-html5-backend";
 import { DndProvider } from "react-dnd";
 import React, { useEffect, useRef } from "react";
-import {
-  HashRouter,
-  Navigate,
-  Route,
-  Routes,
-} from "react-router-dom";
+import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import {
   ControllerProvider,
   DataProvider,
@@ -82,30 +77,25 @@ function AppShell() {
   }, [user?.profile]);
 
   return (
-    <>
-      <CssBaseline />
-      <ThemeContext>
-        <DndProvider backend={HTML5Backend}>
-          <FeedbackProvider>
-            <ControllerProvider>
-              <PollingConfigProvider>
-                <ResourceStoreProvider>
-                  <NetworkTopologyProvider>
-                    <DataProvider>
-                      <TerminalProvider>
-                        <LogViewerProvider>
-                          <AppLayout />
-                        </LogViewerProvider>
-                      </TerminalProvider>
-                    </DataProvider>
-                  </NetworkTopologyProvider>
-                </ResourceStoreProvider>
-              </PollingConfigProvider>
-            </ControllerProvider>
-          </FeedbackProvider>
-        </DndProvider>
-      </ThemeContext>
-    </>
+    <DndProvider backend={HTML5Backend}>
+      <FeedbackProvider>
+        <ControllerProvider>
+          <PollingConfigProvider>
+            <ResourceStoreProvider>
+              <NetworkTopologyProvider>
+                <DataProvider>
+                  <TerminalProvider>
+                    <LogViewerProvider>
+                      <AppLayout />
+                    </LogViewerProvider>
+                  </TerminalProvider>
+                </DataProvider>
+              </NetworkTopologyProvider>
+            </ResourceStoreProvider>
+          </PollingConfigProvider>
+        </ControllerProvider>
+      </FeedbackProvider>
+    </DndProvider>
   );
 }
 
@@ -120,10 +110,14 @@ function AuthenticatedGate() {
 }
 
 function App() {
+  // The dds-based MUI theme also covers the sign-in pages.
   return (
-    <AuthProvider>
-      <AuthenticatedGate />
-    </AuthProvider>
+    <ThemeContext>
+      <CssBaseline />
+      <AuthProvider>
+        <AuthenticatedGate />
+      </AuthProvider>
+    </ThemeContext>
   );
 }
 
