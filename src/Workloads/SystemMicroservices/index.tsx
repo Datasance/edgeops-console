@@ -28,7 +28,7 @@ import {
 import lget from "lodash/get";
 import yaml from "js-yaml";
 import CryptoTextBox from "@/components/ui/CustomCryptoTextBox";
-import { getTextColor, prettyBytes } from "../../lib/formatting";
+import { getTextColor } from "../../lib/formatting";
 import { StatusColor, StatusType } from "@/lib/constants/Enums/StatusColor";
 import { useLocation } from "react-router-dom";
 import ResourceLink from "@/components/ui/ResourceLink";

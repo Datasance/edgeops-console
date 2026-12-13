@@ -28,7 +28,7 @@ import {
 import { parseMicroservice } from "@/lib/yaml/ApplicationParser";
 import lget from "lodash/get";
 import CryptoTextBox from "@/components/ui/CustomCryptoTextBox";
-import { getTextColor, prettyBytes } from "../../lib/formatting";
+import { getTextColor } from "../../lib/formatting";
 import { StatusColor, StatusType } from "@/lib/constants/Enums/StatusColor";
 import { useLocation } from "react-router-dom";
 import ResourceLink from "@/components/ui/ResourceLink";
