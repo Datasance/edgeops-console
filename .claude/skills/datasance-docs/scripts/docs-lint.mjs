@@ -95,7 +95,7 @@ const RULES = [
 // Older lines (upgrade paths, history) and third-party versions are fine.
 const V1 = { id: 'V1-typed-version', severity: 'should',
   message: 'A current release number is typed into the page.',
-  fix: 'Use {{PLATFORM_TRAIN}}, {{EDGELET_VERSION}} or {{OPERATOR_CHART_VERSION}} in code; in prose say "the current release" or "v3.9" and link to the support matrix. "Added in <component> x.y.z" is fine.' };
+  fix: 'Use {{PLATFORM_TRAIN}}, {{EDGELET_VERSION}}, {{OPERATOR_CHART_VERSION}}, {{ONNX_VERSION}} or {{ONNX_DASHBOARD_VERSION}} in code; in prose say "the current release" or "v3.9" and link to the support matrix. "Added in <component> x.y.z" is fine.' };
 const VERSION_RE = /(?<![\w.\/-])v?(\d+)\.(\d+)\.(\d+)(-(rc|beta|alpha)\.?\d+)?(?![\w-]|\.\d)/g;
 
 export function loadVersions(file) {
@@ -107,7 +107,7 @@ export function loadVersions(file) {
     if (c && fs.existsSync(c)) {
       const j = JSON.parse(fs.readFileSync(c, 'utf8'));
       const lines = new Set();
-      for (const k of ['platformTrain', 'edgeletVersion', 'operatorChartVersion']) {
+      for (const k of ['platformTrain', 'edgeletVersion', 'operatorChartVersion', 'onnxVersion', 'onnxDashboardVersion']) {
         const m = String(j[k] || '').match(/^(\d+)\.(\d+)/);
         if (m) lines.add(`${m[1]}.${m[2]}`);
       }
