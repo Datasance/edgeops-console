@@ -1,0 +1,82 @@
+# Changelog
+
+<!-- docs-lint-disable-file N1: the compare links point at this repository on GitHub -->
+
+All notable changes to the EdgeOps Console. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [semantic versioning](https://semver.org/). The Controller embeds a pinned console version; see the Controller's release notes for which console a Controller release ships.
+
+Releases before 1.1.0 are in the git tags and their commit history.
+
+## [Unreleased]
+
+### Changed
+
+- The user guide in `docs/user-guide/` now follows the docs contract: front matter, CommonMark, a `docs/docs.yaml` manifest, action icons as SVG files, and screenshots under 300 KB each. The docs site imports it from this repo.
+
+### Added
+
+- This changelog.
+
+## [1.1.4] - 2026-11-08
+
+### Changed
+
+- Mesh Graph, Message Fabric layer: the hub and servers are drawn as one cluster box, labelled with the JetStream domain when one is set. Each leaf has one line onto the cluster, and leaf-to-leaf hops hang underneath as a tree. The legend now reads **Cluster** and **Leaf**. The cluster and the full chain stay visible when you hover, select or search for a node.
+- The topology node panel shows the **JetStream domain** of a NATS node.
+- Embedded OpenAPI spec: describes the JetStream domain, leaf upstreams and router bridges.
+
+## [1.1.3] - 2026-10-29
+
+### Added
+
+- Microservices and System Microservices: when the latest image pull failed, a **RUNNING** status pill turns yellow and the detail panel shows **Image Pull Status** `failed`.
+
+## [1.1.2] - 2026-10-26
+
+### Added
+
+- Microservice YAML and the microservice detail panel carry `supplementalGroups`, a list of host group ids.
+
+### Changed
+
+- Exec sessions in the bottom drawer use xterm 6.
+
+## [1.1.1] - 2026-10-13
+
+### Changed
+
+- The API tab is a self-hosted Scalar API reference instead of Swagger UI. It signs requests with your current token.
+- Dependency updates: Tailwind, sass and swagger-ui.
+
+### Fixed
+
+- Detail panels keep their layout after the API tab closes, and Scalar styles no longer leak into them.
+
+### Added
+
+- The operator user guide with screenshots, in `docs/user-guide/`.
+
+## [1.1.0] - 2026-09-30
+
+### Added
+
+- Config pages for AI Model Catalog, AI Knowledge Catalog, Runtime Classes and Microservice Templates, with attach dialogs and template deploy forms.
+- Deploy an application from an application template's variables, and a microservice from a microservice template.
+- Edgelet node panel: host inventory and usage, applied runtimes, model status, CDI devices and knowledge pull status.
+- Microservice panel: AI catalog editors, container spec fields, pod id, current error versus last crash, NATS config with a link to its rule, and CPU and memory usage.
+- Knowledge binding on user microservices, with a check for colliding bind paths.
+- Volume mapping `scope` on microservice YAML and in the detail panels.
+- Registries show type, the insecure flag and the CA.
+- YAML uploader: `Model`, `RuntimeClass`, `MicroserviceTemplate` and Knowledge documents.
+
+### Fixed
+
+- Overview resource charts plot CPU in cores and millicores, scale to CPU limits, and name the application and Edgelet node in microservice tooltips.
+- The Edgelet node panel shows **Created** from the Controller's `createdAt`.
+- The bottom drawer labels a microservice template deploy correctly.
+
+[Unreleased]: https://github.com/Datasance/edgeops-console/compare/v1.1.4...develop
+[1.1.4]: https://github.com/Datasance/edgeops-console/compare/v1.1.3...v1.1.4
+[1.1.3]: https://github.com/Datasance/edgeops-console/compare/v1.1.2...v1.1.3
+[1.1.2]: https://github.com/Datasance/edgeops-console/compare/v1.1.1...v1.1.2
+[1.1.1]: https://github.com/Datasance/edgeops-console/compare/v1.1.0...v1.1.1
+[1.1.0]: https://github.com/Datasance/edgeops-console/compare/v1.0.13...v1.1.0
