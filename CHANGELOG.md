@@ -21,6 +21,8 @@ Releases before 1.1.0 are in the git tags and their commit history.
 
 ### Changed
 
+- The console starts its move to dds, the Datasance Design System: Geist and Geist Mono are bundled and used throughout, the dds colour tokens are available to every screen, and the console opens in the dds dark theme (navy surfaces, teal accents). The sign-in pages use the same theme.
+- Datasance flavour: the Cairn symbol in the sidebar, the Datasance lockup on the sign-in pages, and new favicons and app icons from dds. The ioFog flavour keeps the ioFog marks.
 - The API reference loads only when you open it, so the first load of the console is about half the size (main script 6.9 MB to 3.3 MB before compression).
 - Datasance flavour: the licence link now points to https://datasance.com/eula.
 - The user guide in `docs/user-guide/` now follows the docs contract: front matter, CommonMark, a `docs/docs.yaml` manifest, action icons as SVG files, and screenshots under 300 KB each. The docs site imports it from this repo.

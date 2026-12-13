@@ -47,6 +47,7 @@ jobs:
 
       - run: npm ci --legacy-peer-deps
       - run: npm run lint
+      - run: npm run check:dds
       - run: npx better-npm-audit audit
       - run: npm test
         env:

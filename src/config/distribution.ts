@@ -1,4 +1,7 @@
-import datasanceLogomark from "../assets/branding/datasance/wordmark.svg";
+// Datasance marks come from dds (scripts/dds/sync-dds.mjs); the sidebar and
+// sign-in pages sit on dark surfaces, so they use the dark colourway.
+import datasanceSymbol from "../assets/branding/datasance/cairn-dark.svg";
+import datasanceLockup from "../assets/branding/datasance/datasance-horizontal-dark.svg";
 import iofogLogomark from "../assets/branding/iofog/logomark.svg";
 import iofogWordmark from "../assets/branding/iofog/wordmarkWithWhiteText.svg";
 
@@ -8,10 +11,10 @@ export const DISTRIBUTION: Distribution =
   import.meta.env.VITE_DISTRIBUTION === "iofog" ? "iofog" : "datasance";
 
 export const sidebarLogomark =
-  DISTRIBUTION === "iofog" ? iofogLogomark : datasanceLogomark;
+  DISTRIBUTION === "iofog" ? iofogLogomark : datasanceSymbol;
 
 export const loginLogomark =
-  DISTRIBUTION === "iofog" ? iofogWordmark : datasanceLogomark;
+  DISTRIBUTION === "iofog" ? iofogWordmark : datasanceLockup;
 
 export const LOGO_ALT_TEXT =
   DISTRIBUTION === "iofog" ? "ioFog" : "Datasance";
