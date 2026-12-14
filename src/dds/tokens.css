@@ -148,6 +148,23 @@
   --ds-symbol-stone: var(--ds-navy-900);
   --ds-symbol-top: var(--ds-teal-500);
   --ds-shadow-overlay: 0 8px 24px rgba(1, 38, 64, 0.12);
+  /* Terminal ANSI colours (theme-independent: code-bg is dark in both themes). */
+  --ds-terminal-black: var(--ds-neutral-500);
+  --ds-terminal-red: var(--ds-red-400);
+  --ds-terminal-green: var(--ds-green-400);
+  --ds-terminal-yellow: var(--ds-amber-300);
+  --ds-terminal-blue: var(--ds-blue-400);
+  --ds-terminal-magenta: var(--ds-violet-400);
+  --ds-terminal-cyan: var(--ds-teal-400);
+  --ds-terminal-white: var(--ds-neutral-200);
+  --ds-terminal-bright-black: var(--ds-neutral-400);
+  --ds-terminal-bright-red: var(--ds-red-300);
+  --ds-terminal-bright-green: var(--ds-green-300);
+  --ds-terminal-bright-yellow: var(--ds-amber-200);
+  --ds-terminal-bright-blue: var(--ds-blue-300);
+  --ds-terminal-bright-magenta: var(--ds-violet-300);
+  --ds-terminal-bright-cyan: var(--ds-teal-300);
+  --ds-terminal-bright-white: var(--ds-neutral-0);
 }
 [data-theme="dark"], .ds-band {
   --ds-bg: var(--ds-navy-950);

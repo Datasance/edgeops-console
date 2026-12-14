@@ -30,7 +30,7 @@ export function chartSeriesColors(): string[] {
   ];
 }
 
-/** xterm theme: dds code surface, teal cursor; ANSI colours stay readable. */
+/** xterm theme: dds code surface, teal cursor, dds terminal ANSI colours (dds v0.17). */
 export function terminalTheme() {
   const background = readToken("--ds-code-bg", "#0A1A2A");
   return {
@@ -39,22 +39,22 @@ export function terminalTheme() {
     cursor: readToken("--ds-accent", "#48B9B3"),
     cursorAccent: background,
     selectionBackground: readToken("--ds-navy-700", "#1E5E8D"),
-    black: "#484f58",
-    red: "#ff7b72",
-    green: "#7ee787",
-    yellow: "#f2cc60",
-    blue: "#79c0ff",
-    magenta: "#bc8cff",
-    cyan: "#56d4dd",
-    white: "#f0f6fc",
-    brightBlack: "#6e7681",
-    brightRed: "#ffa198",
-    brightGreen: "#56d364",
-    brightYellow: "#e3b341",
-    brightBlue: "#58a6ff",
-    brightMagenta: "#bc8cff",
-    brightCyan: "#39c5cf",
-    brightWhite: "#b1bac4",
+    black: readToken("--ds-terminal-black", "#848A92"),
+    red: readToken("--ds-terminal-red", "#FF7266"),
+    green: readToken("--ds-terminal-green", "#61BC77"),
+    yellow: readToken("--ds-terminal-yellow", "#EAB974"),
+    blue: readToken("--ds-terminal-blue", "#52A9FE"),
+    magenta: readToken("--ds-terminal-magenta", "#9A96FF"),
+    cyan: readToken("--ds-terminal-cyan", "#48B9B3"),
+    white: readToken("--ds-terminal-white", "#D8DBDF"),
+    brightBlack: readToken("--ds-terminal-bright-black", "#A0A5AC"),
+    brightRed: readToken("--ds-terminal-bright-red", "#FFA89E"),
+    brightGreen: readToken("--ds-terminal-bright-green", "#94D5A1"),
+    brightYellow: readToken("--ds-terminal-bright-yellow", "#F5D5AA"),
+    brightBlue: readToken("--ds-terminal-bright-blue", "#92C8FF"),
+    brightMagenta: readToken("--ds-terminal-bright-magenta", "#BABBFF"),
+    brightCyan: readToken("--ds-terminal-bright-cyan", "#88D2CE"),
+    brightWhite: readToken("--ds-terminal-bright-white", "#FFFFFF"),
   };
 }
 
