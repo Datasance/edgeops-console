@@ -3,8 +3,6 @@ import {
   Alert,
   Box,
   Button,
-  Card,
-  CardContent,
   CircularProgress,
   IconButton,
   InputAdornment,
@@ -13,7 +11,7 @@ import {
   type TextFieldProps,
 } from "@mui/material";
 import { Eye, EyeOff } from "lucide-react";
-import { LOGO_ALT_TEXT, loginLogomark } from "../config/distribution";
+import AuthFrame from "./AuthFrame";
 import { postChangePassword } from "./api";
 import { useAuth } from "./AuthContext";
 import { navigateToHashRoute } from "./postLoginRedirect";
@@ -111,160 +109,134 @@ const ForcePasswordChangePage: FC = () => {
   };
 
   return (
-    <Box
-      sx={{
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        bgcolor: "#111827",
-        p: 2,
-      }}
-    >
-      <Card sx={{ width: "100%", maxWidth: 420 }}>
-        <CardContent sx={{ p: 3 }}>
+    <AuthFrame>
+      <Typography variant="h6" component="h1" gutterBottom>
+        Change your password
+      </Typography>
+      <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+        You must set a new password before continuing.
+      </Typography>
+
+      {error ? (
+        <Alert severity="error" sx={{ mb: 2 }}>
+          {error}
+        </Alert>
+      ) : null}
+
+      {success ? (
+        <Alert severity="success" sx={{ mb: 2 }}>
+          {success}
+        </Alert>
+      ) : null}
+
+      <Box component="form" onSubmit={handleSubmit}>
+        <PasswordField
+          label="Current password"
+          value={currentPassword}
+          onChange={(e) => setCurrentPassword(e.target.value)}
+          fullWidth
+          required
+          autoComplete="current-password"
+          autoFocus
+          disabled={fieldsDisabled}
+          showPassword={showCurrentPassword}
+          onToggleShowPassword={() =>
+            setShowCurrentPassword((visible) => !visible)
+          }
+          sx={{ mb: 2 }}
+        />
+
+        <Box sx={{ mb: 2 }}>
           <Box
             sx={{
               display: "flex",
-              justifyContent: "center",
-              mb: 3,
-              bgcolor: "#111827",
-              borderRadius: 1,
-              py: 2,
+              alignItems: "center",
+              justifyContent: "space-between",
+              mb: 0.5,
             }}
           >
-            <img src={loginLogomark} alt={LOGO_ALT_TEXT} style={{ height: 40 }} />
-          </Box>
-
-          <Typography variant="h6" component="h1" gutterBottom>
-            Change your password
-          </Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-            You must set a new password before continuing.
-          </Typography>
-
-          {error ? (
-            <Alert severity="error" sx={{ mb: 2 }}>
-              {error}
-            </Alert>
-          ) : null}
-
-          {success ? (
-            <Alert severity="success" sx={{ mb: 2 }}>
-              {success}
-            </Alert>
-          ) : null}
-
-          <Box component="form" onSubmit={handleSubmit}>
-            <PasswordField
-              label="Current password"
-              value={currentPassword}
-              onChange={(e) => setCurrentPassword(e.target.value)}
-              fullWidth
-              required
-              autoComplete="current-password"
-              autoFocus
-              disabled={fieldsDisabled}
-              showPassword={showCurrentPassword}
-              onToggleShowPassword={() =>
-                setShowCurrentPassword((visible) => !visible)
-              }
-              sx={{ mb: 2 }}
-            />
-
-            <Box sx={{ mb: 2 }}>
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  mb: 0.5,
-                }}
-              >
-                <Typography
-                  id="new-password-label"
-                  component="span"
-                  variant="body2"
-                  color="text.secondary"
-                >
-                  New password
-                </Typography>
-                <Button
-                  type="button"
-                  size="small"
-                  variant="text"
-                  disabled={fieldsDisabled}
-                  onClick={handleGenerateNewPassword}
-                  aria-label="Generate random password"
-                  sx={{ minWidth: 0, py: 0, textTransform: "none" }}
-                >
-                  Generate random
-                </Button>
-              </Box>
-              <PasswordField
-                aria-labelledby="new-password-label"
-                placeholder="Enter new password"
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                fullWidth
-                required
-                autoComplete="new-password"
-                disabled={fieldsDisabled}
-                showPassword={showNewPassword}
-                onToggleShowPassword={() =>
-                  setShowNewPassword((visible) => !visible)
-                }
-              />
-            </Box>
-
-            <PasswordField
-              label="Confirm new password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              fullWidth
-              required
-              autoComplete="new-password"
-              disabled={fieldsDisabled}
-              showPassword={showConfirmPassword}
-              onToggleShowPassword={() =>
-                setShowConfirmPassword((visible) => !visible)
-              }
-              sx={{ mb: 2 }}
-            />
-
-            <Button
-              type="submit"
-              variant="contained"
-              fullWidth
-              disabled={
-                loading ||
-                Boolean(success) ||
-                !currentPassword ||
-                !newPassword ||
-                !confirmPassword
-              }
+            <Typography
+              id="new-password-label"
+              component="span"
+              variant="body2"
+              color="text.secondary"
             >
-              {loading ? (
-                <CircularProgress size={24} color="inherit" />
-              ) : (
-                "Update password"
-              )}
-            </Button>
-
+              New password
+            </Typography>
             <Button
               type="button"
+              size="small"
               variant="text"
-              fullWidth
-              sx={{ mt: 1 }}
-              disabled={loading}
-              onClick={() => navigateToHashRoute("/login")}
+              disabled={fieldsDisabled}
+              onClick={handleGenerateNewPassword}
+              aria-label="Generate random password"
+              sx={{ minWidth: 0, py: 0, textTransform: "none" }}
             >
-              Back to sign in
+              Generate random
             </Button>
           </Box>
-        </CardContent>
-      </Card>
-    </Box>
+          <PasswordField
+            aria-labelledby="new-password-label"
+            placeholder="Enter new password"
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+            fullWidth
+            required
+            autoComplete="new-password"
+            disabled={fieldsDisabled}
+            showPassword={showNewPassword}
+            onToggleShowPassword={() =>
+              setShowNewPassword((visible) => !visible)
+            }
+          />
+        </Box>
+
+        <PasswordField
+          label="Confirm new password"
+          value={confirmPassword}
+          onChange={(e) => setConfirmPassword(e.target.value)}
+          fullWidth
+          required
+          autoComplete="new-password"
+          disabled={fieldsDisabled}
+          showPassword={showConfirmPassword}
+          onToggleShowPassword={() =>
+            setShowConfirmPassword((visible) => !visible)
+          }
+          sx={{ mb: 2 }}
+        />
+
+        <Button
+          type="submit"
+          variant="contained"
+          fullWidth
+          disabled={
+            loading ||
+            Boolean(success) ||
+            !currentPassword ||
+            !newPassword ||
+            !confirmPassword
+          }
+        >
+          {loading ? (
+            <CircularProgress size={24} color="inherit" />
+          ) : (
+            "Update password"
+          )}
+        </Button>
+
+        <Button
+          type="button"
+          variant="text"
+          fullWidth
+          sx={{ mt: 1 }}
+          disabled={loading}
+          onClick={() => navigateToHashRoute("/login")}
+        >
+          Back to sign in
+        </Button>
+      </Box>
+    </AuthFrame>
   );
 };
 

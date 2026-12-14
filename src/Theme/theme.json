@@ -47,5 +47,33 @@
   },
   "shape": {
     "borderRadius": 8
+  },
+  "components": {
+    "MuiButton": {
+      "defaultProps": {
+        "disableElevation": true
+      },
+      "styleOverrides": {
+        "root": {
+          "textTransform": "none",
+          "fontWeight": 600,
+          "minHeight": 40
+        }
+      }
+    },
+    "MuiPaper": {
+      "styleOverrides": {
+        "root": {
+          "backgroundImage": "none"
+        }
+      }
+    },
+    "MuiOutlinedInput": {
+      "styleOverrides": {
+        "root": {
+          "borderRadius": 8
+        }
+      }
+    }
   }
 }

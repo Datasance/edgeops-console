@@ -22,13 +22,13 @@
       "from": "diagrams/archify/fonts/OFL.txt",
       "sha256": "930853ee1daa68554d9e35c8a9175affb74f699fad9a5da6ee5ebe76379d9137"
     },
-    "src/assets/branding/datasance/cairn-dark.svg": {
-      "from": "logo/symbol/cairn-dark.svg",
-      "sha256": "3777a4aec24d0efceecd7803d2aff8a81c5bf7f2ce108ea95daeba776533f545"
+    "src/assets/branding/datasance/cairn-24-dark.svg": {
+      "from": "logo/symbol/cairn-24-dark.svg",
+      "sha256": "f84dbfdd679adf39e6686ddc58bd66c3f00e279ea7591857c4ad55235c365a92"
     },
-    "src/assets/branding/datasance/cairn-light.svg": {
-      "from": "logo/symbol/cairn.svg",
-      "sha256": "65d301288ab3d771a1c59ffdb2c592eea7600d1ec42a84898fab158345e1fc1b"
+    "src/assets/branding/datasance/cairn-24-light.svg": {
+      "from": "logo/symbol/cairn-24.svg",
+      "sha256": "3e11aeb6cd149da83c714d8d0278e1e0c76f8e75a3eca8a2b9563494e0953efb"
     },
     "src/assets/branding/datasance/datasance-horizontal-dark.svg": {
       "from": "logo/lockups/datasance/datasance-horizontal-dark.svg",

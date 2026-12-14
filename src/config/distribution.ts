@@ -1,6 +1,6 @@
 // Datasance marks come from dds (scripts/dds/sync-dds.mjs); the sidebar and
 // sign-in pages sit on dark surfaces, so they use the dark colourway.
-import datasanceSymbol from "../assets/branding/datasance/cairn-dark.svg";
+import datasanceSymbol from "../assets/branding/datasance/cairn-24-dark.svg";
 import datasanceLockup from "../assets/branding/datasance/datasance-horizontal-dark.svg";
 import iofogLogomark from "../assets/branding/iofog/logomark.svg";
 import iofogWordmark from "../assets/branding/iofog/wordmarkWithWhiteText.svg";
@@ -15,6 +15,13 @@ export const sidebarLogomark =
 
 export const loginLogomark =
   DISTRIBUTION === "iofog" ? iofogWordmark : datasanceLockup;
+
+/** The product name is the same in both flavours (glossary: EdgeOps Console). */
+export const PRODUCT_NAME = "EdgeOps Console";
+
+/** Copyright line in the sidebar footer; the console is Datasance's work in both flavours. */
+export const COPYRIGHT_HOLDER = "Datasance";
+export const COPYRIGHT_URL = "https://datasance.com/";
 
 export const LOGO_ALT_TEXT =
   DISTRIBUTION === "iofog" ? "ioFog" : "Datasance";
