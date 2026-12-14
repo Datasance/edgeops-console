@@ -143,3 +143,23 @@
 .leaflet-control-attribution a {
   color: var(--ds-link) !important;
 }
+
+/*
+ * Code surfaces (log viewer, shells, YAML): dds code tokens. The code surface
+ * stays dark in both themes (dds rule), so these derive from --ds-code-* and
+ * dds primitives rather than from the page tokens.
+ */
+:root {
+  --console-code-bg: var(--ds-code-bg);
+  --console-code-raised: color-mix(in srgb, var(--ds-neutral-100) 6%, var(--ds-code-bg));
+  --console-code-border: color-mix(in srgb, var(--ds-neutral-100) 16%, var(--ds-code-bg));
+  --console-code-text: var(--ds-code-text);
+  --console-code-muted: var(--ds-code-muted);
+  --console-code-link: var(--ds-code-prompt);
+  --console-code-ok: var(--ds-green-400);
+  --console-code-warn: var(--ds-amber-300);
+  --console-code-error: var(--ds-red-400);
+  /* Dialog and slide-over backdrop: navy, not black (dds navy-950). */
+  --console-scrim: color-mix(in srgb, var(--ds-navy-950) 55%, transparent);
+  --console-code-highlight: color-mix(in srgb, var(--ds-teal-400) 22%, var(--ds-code-bg));
+}

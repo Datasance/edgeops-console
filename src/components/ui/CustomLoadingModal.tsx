@@ -40,7 +40,7 @@ const CustomLoadingModal = ({
           <div
             className="fixed inset-0"
             style={{
-              backgroundColor: `rgb(0 0 0 / ${overlayOpacity / 100})`,
+              backgroundColor: `color-mix(in srgb, var(--ds-navy-950) ${overlayOpacity}%, transparent)`,
             }}
           />
         </Transition.Child>

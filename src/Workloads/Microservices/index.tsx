@@ -28,8 +28,8 @@ import {
 import { parseMicroservice } from "@/lib/yaml/ApplicationParser";
 import lget from "lodash/get";
 import CryptoTextBox from "@/components/ui/CustomCryptoTextBox";
-import { getTextColor } from "../../lib/formatting";
 import { StatusColor, StatusType } from "@/lib/constants/Enums/StatusColor";
+import { badgeClassForColor } from "@/lib/constants/Enums/statusBadge";
 import { useLocation } from "react-router-dom";
 import ResourceLink from "@/components/ui/ResourceLink";
 import { Pencil as EditOutlinedIcon } from "lucide-react";
@@ -668,14 +668,9 @@ function MicroservicesList() {
         }
 
         const bgColor = microserviceStatusColor(row.status);
-        const textColor = getTextColor(bgColor);
         return (
           <span
-            className="px-2 py-1 rounded-full text-xs font-semibold"
-            style={{
-              backgroundColor: bgColor,
-              color: textColor,
-            }}
+            className={badgeClassForColor(bgColor)}
           >
             {formatStatusLabel(status)}
           </span>
@@ -699,14 +694,9 @@ function MicroservicesList() {
       render: (row: any) => {
         const bgColor =
           StatusColor[row.isActivated ? "ACTIVE" : "INACTIVE"] ?? "#9CA3AF";
-        const textColor = getTextColor(bgColor);
         return (
           <span
-            className="px-2 py-1 rounded-full text-xs font-semibold"
-            style={{
-              backgroundColor: bgColor,
-              color: textColor,
-            }}
+            className={badgeClassForColor(bgColor)}
           >
             {row.isActivated ? "Active" : "Inactive"}
           </span>
@@ -812,13 +802,13 @@ function MicroservicesList() {
             <div className="flex flex-wrap items-center gap-2 mb-2">
               <span className="text-xs text-ds-text-muted">Access</span>
               <span
-                className={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${
+                className={
                   natsAccess === true
-                    ? "bg-ds-success/30 text-ds-success"
+                    ? "ds-badge ds-badge--success"
                     : natsAccess === false
-                      ? "bg-ds-error/30 text-ds-error"
-                      : "bg-ds-border-strong/40 text-ds-text-muted"
-                }`}
+                      ? "ds-badge ds-badge--error"
+                      : "ds-badge"
+                }
               >
                 {natsAccess === undefined
                   ? "N/A"
@@ -908,14 +898,9 @@ function MicroservicesList() {
       label: "Status",
       render: (row: any) => {
         const bgColor = microserviceStatusColor(row.status);
-        const textColor = getTextColor(bgColor);
         return (
           <span
-            className="px-2 py-1 rounded-full text-xs font-semibold"
-            style={{
-              backgroundColor: bgColor,
-              color: textColor,
-            }}
+            className={badgeClassForColor(bgColor)}
           >
             {formatStatusLabel(row.status?.status)}
           </span>
@@ -957,14 +942,9 @@ function MicroservicesList() {
       render: (row: any) => {
         const bgColor =
           StatusColor[row.execStatus?.status as StatusType] ?? "#9CA3AF";
-        const textColor = getTextColor(bgColor);
         return (
           <span
-            className="px-2 py-1 rounded-full text-xs font-semibold"
-            style={{
-              backgroundColor: bgColor,
-              color: textColor,
-            }}
+            className={badgeClassForColor(bgColor)}
           >
             {row.execStatus?.status ?? "UNKNOWN"}
           </span>

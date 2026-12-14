@@ -643,7 +643,7 @@ const ExecSessionTerminal: React.FC<ExecSessionTerminalProps> = ({
       style={{
         height: "100%",
         width: "100%",
-        background: "#0d1117",
+        background: "var(--console-code-bg)",
         overflow: "hidden",
         padding: "8px",
         position: "relative",
@@ -658,9 +658,9 @@ const ExecSessionTerminal: React.FC<ExecSessionTerminalProps> = ({
           style={{
             flex: "0 0 auto",
             marginBottom: 6,
-            color: "#f0f6fc",
-            background: "#161b22",
-            border: "1px solid #30363d",
+            color: "var(--console-code-text)",
+            background: "var(--console-code-raised)",
+            border: "1px solid var(--console-code-border)",
             borderRadius: 6,
             fontSize: 12,
             lineHeight: "18px",
@@ -685,8 +685,8 @@ const ExecSessionTerminal: React.FC<ExecSessionTerminalProps> = ({
             display: "flex",
             gap: 4,
             alignItems: "center",
-            background: "#161b22",
-            border: `1px solid ${findMiss ? "#f85149" : "#30363d"}`,
+            background: "var(--console-code-raised)",
+            border: `1px solid ${findMiss ? "var(--console-code-error)" : "var(--console-code-border)"}`,
             borderRadius: 6,
             padding: "4px 6px",
           }}
@@ -712,8 +712,8 @@ const ExecSessionTerminal: React.FC<ExecSessionTerminalProps> = ({
             placeholder="Find"
             style={{
               width: 180,
-              background: "#0d1117",
-              color: "#f0f6fc",
+              background: "var(--console-code-bg)",
+              color: "var(--console-code-text)",
               border: "none",
               outline: "none",
               fontSize: 13,
@@ -749,7 +749,7 @@ const ExecSessionTerminal: React.FC<ExecSessionTerminalProps> = ({
           flex: "1 1 auto",
           minHeight: 0,
           width: "100%",
-          background: "#0d1117",
+          background: "var(--console-code-bg)",
         }}
         onClick={() => {
           if (!sessionEndedRef.current) {
@@ -763,8 +763,8 @@ const ExecSessionTerminal: React.FC<ExecSessionTerminalProps> = ({
 
 const findButtonStyle: React.CSSProperties = {
   background: "transparent",
-  color: "#f0f6fc",
-  border: "1px solid #30363d",
+  color: "var(--console-code-text)",
+  border: "1px solid var(--console-code-border)",
   borderRadius: 4,
   fontSize: 12,
   lineHeight: "18px",
