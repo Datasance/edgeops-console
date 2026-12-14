@@ -1,10 +1,6 @@
 import React, { useEffect, useState, type FC } from "react";
-import {
-  Alert,
-  Button,
-  Typography,
-} from "@mui/material";
 import AuthFrame from "./AuthFrame";
+import { AuthAlert, AuthButton, AuthHeading, AuthText } from "./ui";
 import {
   consumeOAuthLoginErrorFromLocation,
   type OAuthLoginError,
@@ -27,47 +23,35 @@ const LoginPage: FC = () => {
 
   return (
     <AuthFrame>
-      <Typography variant="h6" component="h1" gutterBottom>
-        Sign in
-      </Typography>
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+      <AuthHeading>Sign in</AuthHeading>
+      <AuthText>
         Continue to the Controller sign-in flow. Identity and MFA are handled by
         your configured auth mode.
-      </Typography>
+      </AuthText>
 
       {oauthError ? (
-        <Alert
+        <AuthAlert
           severity={oauthError.code === "login_required" ? "info" : "warning"}
-          sx={{ mb: 2 }}
         >
           {oauthError.message}
           {import.meta.env.DEV && oauthError.detail ? (
-            <Typography
-              component="span"
-              variant="caption"
-              sx={{ display: "block", mt: 1, opacity: 0.85 }}
-            >
+            <span className="mt-1 block text-xs opacity-85">
               {oauthError.detail}
-            </Typography>
+            </span>
           ) : null}
-        </Alert>
+        </AuthAlert>
       ) : null}
 
       {!authorizeUrl ? (
-        <Alert severity="error" sx={{ mb: 2 }}>
+        <AuthAlert severity="error">
           OAuth sign-in is not configured. Check controller-config auth
           settings.
-        </Alert>
+        </AuthAlert>
       ) : null}
 
-      <Button
-        variant="contained"
-        fullWidth
-        onClick={handleSignIn}
-        disabled={!authorizeUrl}
-      >
+      <AuthButton onClick={handleSignIn} disabled={!authorizeUrl}>
         Sign in
-      </Button>
+      </AuthButton>
     </AuthFrame>
   );
 };

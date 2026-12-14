@@ -1,7 +1,4 @@
-import { ThemeProvider, createTheme } from "@mui/material/styles";
-
-import customTheme from "./theme.json";
-
+// Legacy status and tag colours. New UI uses the dds ds-* colours.
 export const colors = {
   cobalt: "#5064EC",
   gold: "#F5A623",
@@ -31,16 +28,11 @@ export const colors = {
   datasance_color_4: "#e76467ff",
 };
 
-export const theme = createTheme({
-  ...customTheme,
+export const theme = {
   colors: {
     ...colors,
     success: colors.primary,
     error: colors.secondary,
     danger: colors.gold,
   },
-});
-
-export default function Theming(props) {
-  return <ThemeProvider theme={theme}>{props.children}</ThemeProvider>;
-}
+};

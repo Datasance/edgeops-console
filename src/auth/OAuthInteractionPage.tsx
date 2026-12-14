@@ -5,21 +5,18 @@ import React, {
   type FC,
   type FormEvent,
 } from "react";
-import {
-  Alert,
-  Box,
-  Button,
-  Checkbox,
-  CircularProgress,
-  FormControlLabel,
-  IconButton,
-  InputAdornment,
-  TextField,
-  Typography,
-} from "@mui/material";
-import { Eye, EyeOff } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import AuthFrame from "./AuthFrame";
+import {
+  AuthAlert,
+  AuthButton,
+  AuthCheckbox,
+  AuthField,
+  AuthHeading,
+  AuthPasswordField,
+  AuthText,
+} from "./ui";
 import {
   getInteractionStatus,
   postInteractionChangePassword,
@@ -247,112 +244,79 @@ const OAuthInteractionPage: FC = () => {
   if (!uid) {
     return (
       <AuthFrame maxWidth={480}>
-        <Alert severity="error">
+        <AuthAlert severity="error">
           Missing interaction id. Start sign-in again.
-        </Alert>
+        </AuthAlert>
       </AuthFrame>
     );
   }
 
   return (
     <AuthFrame maxWidth={480}>
-      {error ? (
-        <Alert severity="error" sx={{ mb: 2 }}>
-          {error}
-        </Alert>
-      ) : null}
+      {error ? <AuthAlert severity="error">{error}</AuthAlert> : null}
 
       {step === null && loading ? (
-        <Box sx={{ display: "flex", justifyContent: "center", py: 4 }}>
-          <CircularProgress />
-        </Box>
+        <div className="flex justify-center py-8" role="status">
+          <Loader2
+            className="size-8 animate-spin text-ds-accent"
+            aria-hidden="true"
+          />
+          <span className="sr-only">Loading</span>
+        </div>
       ) : null}
 
       {step === "login" ? (
-        <Box component="form" onSubmit={handleLoginSubmit}>
-          <Typography variant="h6" component="h1" gutterBottom>
-            Sign in
-          </Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-            Use your Controller account credentials.
-          </Typography>
+        <form onSubmit={handleLoginSubmit}>
+          <AuthHeading>Sign in</AuthHeading>
+          <AuthText>Use your Controller account credentials.</AuthText>
 
-          <TextField
+          <AuthField
+            id="username"
             label="Username or email"
             name="username"
             type="text"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            fullWidth
             required
             autoComplete="username"
             autoFocus
             disabled={loading}
-            sx={{ mb: 2 }}
           />
 
-          <TextField
+          <AuthPasswordField
+            id="password"
             label="Password"
             name="password"
-            type={showPassword ? "text" : "password"}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            fullWidth
             required
             autoComplete="current-password"
             disabled={loading}
-            sx={{ mb: 2 }}
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  <IconButton
-                    aria-label={
-                      showPassword ? "Hide password" : "Show password"
-                    }
-                    onClick={() => setShowPassword((visible) => !visible)}
-                    onMouseDown={(event) => event.preventDefault()}
-                    edge="end"
-                    disabled={loading}
-                  >
-                    {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-                  </IconButton>
-                </InputAdornment>
-              ),
+            shown={showPassword}
+            onToggleShown={() => setShowPassword((visible) => !visible)}
+          />
+
+          <AuthCheckbox
+            id="remember-me"
+            label="Remember me"
+            checked={rememberMe}
+            disabled={loading}
+            onChange={(checked) => {
+              setRememberMe(checked);
+              if (!checked) {
+                localStorage.removeItem(REMEMBER_USERNAME_KEY);
+              }
             }}
           />
 
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={rememberMe}
-                onChange={(e) => {
-                  const checked = e.target.checked;
-                  setRememberMe(checked);
-                  if (!checked) {
-                    localStorage.removeItem(REMEMBER_USERNAME_KEY);
-                  }
-                }}
-                disabled={loading}
-                name="remember-me"
-              />
-            }
-            label="Remember me"
-            sx={{ mb: 2, ml: 0 }}
-          />
-
-          <Button
+          <AuthButton
             type="submit"
-            variant="contained"
-            fullWidth
-            disabled={loading || !username.trim() || !password}
+            loading={loading}
+            disabled={!username.trim() || !password}
           >
-            {loading ? (
-              <CircularProgress size={24} color="inherit" />
-            ) : (
-              "Continue"
-            )}
-          </Button>
-        </Box>
+            Continue
+          </AuthButton>
+        </form>
       ) : null}
 
       {step === "mfa" ? (
@@ -365,127 +329,100 @@ const OAuthInteractionPage: FC = () => {
       ) : null}
 
       {step === "enroll" || step === "confirm-enroll" ? (
-        <Box component="form" onSubmit={handleConfirmEnroll}>
-          <Typography variant="h6" component="h1" gutterBottom>
-            Set up two-factor authentication
-          </Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+        <form onSubmit={handleConfirmEnroll}>
+          <AuthHeading>Set up two-factor authentication</AuthHeading>
+          <AuthText>
             Scan the QR code with your authenticator app, then enter the
             verification code.
-          </Typography>
+          </AuthText>
 
           {enrollState?.otpauthUrl ? (
-            <Box sx={{ display: "flex", justifyContent: "center", mb: 2 }}>
+            <div className="mb-4 flex justify-center">
               <MfaEnrollQr otpauthUrl={enrollState.otpauthUrl} />
-            </Box>
+            </div>
           ) : null}
 
           {enrollState?.secret ? (
-            <Typography
-              variant="caption"
-              color="text.secondary"
-              sx={{ mb: 2, display: "block", fontFamily: "monospace" }}
-            >
+            <p className="mb-4 break-all font-mono text-xs text-ds-text-muted">
               Secret: {enrollState.secret}
-            </Typography>
+            </p>
           ) : null}
 
-          <TextField
+          <AuthField
+            id="enroll-code"
             label="Verification code"
             name="enroll-code"
             value={enrollCode}
             onChange={(e) => setEnrollCode(e.target.value)}
-            fullWidth
             required
             autoComplete="one-time-code"
             autoFocus
-            inputProps={{ inputMode: "numeric", pattern: "[0-9]*" }}
+            inputMode="numeric"
+            pattern="[0-9]*"
             disabled={loading}
-            sx={{ mb: 2 }}
           />
 
-          <Button
-            type="submit"
-            variant="contained"
-            fullWidth
-            disabled={loading}
-          >
-            {loading ? (
-              <CircularProgress size={24} color="inherit" />
-            ) : (
-              "Confirm MFA"
-            )}
-          </Button>
-        </Box>
+          <AuthButton type="submit" loading={loading}>
+            Confirm MFA
+          </AuthButton>
+        </form>
       ) : null}
 
       {recoveryCodes.length > 0 ? (
-        <Alert severity="success" sx={{ mt: 2 }}>
-          Save these recovery codes: {recoveryCodes.join(", ")}
-        </Alert>
+        <div className="mt-4">
+          <AuthAlert severity="success">
+            Save these recovery codes: {recoveryCodes.join(", ")}
+          </AuthAlert>
+        </div>
       ) : null}
 
       {step === "change-password" ? (
-        <Box component="form" onSubmit={handleChangePassword}>
-          <Typography variant="h6" component="h1" gutterBottom>
-            Change password
-          </Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-            You must set a new password before continuing.
-          </Typography>
+        <form onSubmit={handleChangePassword}>
+          <AuthHeading>Change password</AuthHeading>
+          <AuthText>You must set a new password before continuing.</AuthText>
 
-          <TextField
+          <AuthField
+            id="current-password"
             label="Current password"
             name="current-password"
             type="password"
             value={currentPassword}
             onChange={(e) => setCurrentPassword(e.target.value)}
-            fullWidth
             required
             autoComplete="current-password"
             disabled={loading}
-            sx={{ mb: 2 }}
           />
-          <TextField
+          <AuthField
+            id="new-password"
             label="New password"
             name="new-password"
             type="password"
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
-            fullWidth
             required
             autoComplete="new-password"
             disabled={loading}
-            sx={{ mb: 2 }}
           />
-          <TextField
+          <AuthField
+            id="confirm-password"
             label="Confirm new password"
             name="confirm-password"
             type="password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            fullWidth
             required
             autoComplete="new-password"
             disabled={loading}
-            sx={{ mb: 2 }}
           />
 
-          <Button
+          <AuthButton
             type="submit"
-            variant="contained"
-            fullWidth
-            disabled={
-              loading || !currentPassword || !newPassword || !confirmPassword
-            }
+            loading={loading}
+            disabled={!currentPassword || !newPassword || !confirmPassword}
           >
-            {loading ? (
-              <CircularProgress size={24} color="inherit" />
-            ) : (
-              "Update password"
-            )}
-          </Button>
-        </Box>
+            Update password
+          </AuthButton>
+        </form>
       ) : null}
     </AuthFrame>
   );
