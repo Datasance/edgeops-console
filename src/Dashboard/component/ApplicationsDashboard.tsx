@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import ApexCharts from "react-apexcharts";
+import ResponsiveApexChart from "@/components/ui/ResponsiveApexChart";
 import { cpuUsageUnitsToCores } from "@/lib/formatting/resourceMetrics";
 
 const ApplicationDashboard = ({ applications, title }: any) => {
@@ -49,14 +49,10 @@ const ApplicationDashboard = ({ applications, title }: any) => {
           chart: {
             type: "bar",
             height: 350,
-            background: "#333",
           },
           xaxis: {
             categories: uniqueMicroservices,
             labels: {
-              style: {
-                colors: "#fff",
-              },
               formatter: (value: string) => {
                 return value.length > 10
                   ? value.substring(0, 10) + "..."
@@ -67,10 +63,8 @@ const ApplicationDashboard = ({ applications, title }: any) => {
           yaxis: {
             title: {
               text: "CPU Usage (cores)",
-              style: { color: "#fff" },
             },
             labels: {
-              style: { colors: "#fff" },
               formatter: (val: number) => Number(val).toFixed(2),
             },
           },
@@ -85,13 +79,6 @@ const ApplicationDashboard = ({ applications, title }: any) => {
           title: {
             text: "CPU Usage per Microservice (cores)",
             align: "left",
-            style: {
-              color: "#fff",
-            },
-          },
-          theme: {
-            mode: "dark" as "dark",
-            palette: "palette1",
           },
         },
       },
@@ -103,14 +90,10 @@ const ApplicationDashboard = ({ applications, title }: any) => {
           chart: {
             type: "bar",
             height: 350,
-            background: "#333",
           },
           xaxis: {
             categories: uniqueMicroservices,
             labels: {
-              style: {
-                colors: "#fff",
-              },
               formatter: (value: string) => {
                 return value.length > 10
                   ? value.substring(0, 10) + "..."
@@ -126,13 +109,6 @@ const ApplicationDashboard = ({ applications, title }: any) => {
           title: {
             text: "Memory Usage per Microservice (GB)",
             align: "left",
-            style: {
-              color: "#fff",
-            },
-          },
-          theme: {
-            mode: "dark" as "dark",
-            palette: "palette1",
           },
         },
       },
@@ -152,7 +128,7 @@ const ApplicationDashboard = ({ applications, title }: any) => {
 
       <div className="flex flex-col md:flex-row justify-between gap-6">
         <div id="cpu-usage-chart" className="w-full md:basis-1/2">
-          <ApexCharts
+          <ResponsiveApexChart
             options={chartDataCpu.cpuUsage.options}
             series={chartDataCpu.cpuUsage.series}
             type="bar"
@@ -161,7 +137,7 @@ const ApplicationDashboard = ({ applications, title }: any) => {
         </div>
 
         <div id="memory-usage-chart" className="w-full md:basis-1/2">
-          <ApexCharts
+          <ResponsiveApexChart
             options={chartDataMemory.memoryUsage.options}
             series={chartDataMemory.memoryUsage.series}
             type="bar"

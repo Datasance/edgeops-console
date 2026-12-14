@@ -25,6 +25,10 @@ Releases before 1.1.0 are in the git tags and their commit history.
 - The console starts its move to dds, the Datasance Design System: Geist and Geist Mono are bundled and used throughout, the dds colour tokens are available to every screen, and the console opens in the dds dark theme (navy surfaces, teal accents). The sign-in pages use the same theme.
 - Datasance flavour: the Cairn symbol in the sidebar, the Datasance lockup on the sign-in pages, and new favicons and app icons from dds. The ioFog flavour keeps the ioFog marks.
 - The app shell moves to dds: sign-in, consent and password-change pages share one card layout; the sidebar uses dds colours, the Cairn symbol with the product name, 20 px icons and a clear selected state; the tab bar marks the active tab in teal; the Controller-unreachable and external-IAM banners use the dds error and warning colours. "Logout" is now "Sign out".
+- Shared components move to dds colours: dialogs, the details panel, tables, inputs, the YAML upload area, the terminal drawer and progress bars. The loading dialog is no longer a white box on the dark theme.
+- Notifications (toasts) are dds cards with a coloured edge and icon per type, instead of solid-colour Material UI alerts. Errors and warnings are announced to screen readers.
+- Charts use the dds series colours and Geist; the YAML editor and the terminal use the dds code colours.
+- Maps load OpenStreetMap tiles from tile.openstreetmap.org. When tiles can't load, for example on an air-gapped network, the map says so and still shows node positions.
 - On phone-width screens (below 768 px) a top bar with a menu button replaces the fixed icon strip. The menu opens the sidebar over the page and closes on Escape, a tap outside it, or when you pick a page.
 - The API reference loads only when you open it, so the first load of the console is about half the size (main script 6.9 MB to 3.3 MB before compression).
 - Datasance flavour: the licence link now points to https://datasance.com/eula.
@@ -33,6 +37,11 @@ Releases before 1.1.0 are in the git tags and their commit history.
 ### Added
 
 - This changelog.
+- `npm run check:colours` (also in CI) stops raw Tailwind colour classes from coming back.
+
+### Removed
+
+- Seven unused Material UI wrappers in `src/components/ui/` and the `react-json-view` dependency.
 
 ## [1.1.4] - 2026-11-08
 

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { terminalTheme } from "@/lib/theme/tokens";
 import { Terminal } from "@xterm/xterm";
 import { FitAddon } from "@xterm/addon-fit";
 import { SearchAddon } from "@xterm/addon-search";
@@ -285,29 +286,7 @@ const ExecSessionTerminal: React.FC<ExecSessionTerminalProps> = ({
       convertEol: false,
       macOptionIsMeta: true,
       smoothScrollDuration: 0,
-      theme: {
-        background: "#0d1117",
-        foreground: "#f0f6fc",
-        cursor: "#58a6ff",
-        cursorAccent: "#0d1117",
-        selectionBackground: "#264f78",
-        black: "#484f58",
-        red: "#ff7b72",
-        green: "#7ee787",
-        yellow: "#f2cc60",
-        blue: "#79c0ff",
-        magenta: "#bc8cff",
-        cyan: "#56d4dd",
-        white: "#f0f6fc",
-        brightBlack: "#6e7681",
-        brightRed: "#ffa198",
-        brightGreen: "#56d364",
-        brightYellow: "#e3b341",
-        brightBlue: "#58a6ff",
-        brightMagenta: "#bc8cff",
-        brightCyan: "#39c5cf",
-        brightWhite: "#b1bac4",
-      },
+      theme: terminalTheme(),
       scrollback: 10000,
       tabStopWidth: 4,
       allowTransparency: false,

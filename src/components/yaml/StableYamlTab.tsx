@@ -38,7 +38,7 @@ const StableYamlTab: React.FC<StableYamlTabProps> = ({
           backgroundColor: "#1a1a1a",
         }}
       >
-        <div className="text-gray-400">Starting YAML editor...</div>
+        <div className="text-ds-text-muted">Starting YAML editor...</div>
       </div>
     );
   }

@@ -190,7 +190,7 @@ const ResizableBottomDrawer = ({
               }}
             >
               <div
-                className="text-white flex flex-col h-full"
+                className="text-ds-text flex flex-col h-full"
                 style={{
                   height: "100%",
                   width: "100%",
@@ -202,12 +202,12 @@ const ResizableBottomDrawer = ({
               >
                 {!minimized && (
                   <div
-                    className="w-full h-3 cursor-row-resize bg-gray-700"
+                    className="w-full h-3 cursor-row-resize bg-ds-surface-raised"
                     onMouseDown={startResizing}
                   />
                 )}
 
-                <div className="flex items-center justify-between border-b border-gray-700">
+                <div className="flex items-center justify-between border-b border-ds-border">
                   <div className="flex-1 min-w-0 overflow-hidden">
                     {tabs && tabs.length > 0 ? (
                       <div
@@ -220,24 +220,24 @@ const ResizableBottomDrawer = ({
                               key={tab.id}
                               className={`flex items-center px-4 py-2 rounded-t-md cursor-pointer transition-colors flex-shrink-0 ${
                                 activeTabId === tab.id
-                                  ? "bg-gray-700 text-white border-b-2 border-yellow-400"
-                                  : "bg-gray-600 text-gray-300 hover:bg-gray-650"
+                                  ? "bg-ds-surface-raised text-ds-text border-b-2 border-ds-accent"
+                                  : "bg-ds-surface text-ds-text-muted hover:bg-ds-surface-raised"
                               }`}
                               onClick={() => onTabChange?.(tab.id)}
                             >
                               {tab.title.includes("Shell:") ? (
                                 <TerminalIcon
-                                  className="mr-2 text-yellow-400 flex-shrink-0"
+                                  className="mr-2 text-ds-warning flex-shrink-0"
                                   fontSize="small"
                                 />
                               ) : tab.title.includes("YAML:") ? (
                                 <CodeIcon
-                                  className="mr-2 text-blue-400 flex-shrink-0"
+                                  className="mr-2 text-ds-link flex-shrink-0"
                                   fontSize="small"
                                 />
                               ) : tab.title.includes("Logs:") ? (
                                 <ListAltIcon
-                                  className="mr-2 text-green-400 flex-shrink-0"
+                                  className="mr-2 text-ds-success flex-shrink-0"
                                   fontSize="small"
                                 />
                               ) : null}
@@ -250,7 +250,7 @@ const ResizableBottomDrawer = ({
                                     e.stopPropagation();
                                     onTabClose(tab.id);
                                   }}
-                                  className="ml-2 text-gray-400 hover:text-white rounded p-0.5 flex-shrink-0"
+                                  className="ml-2 text-ds-text-muted hover:text-ds-text rounded p-0.5 flex-shrink-0"
                                 >
                                   <CloseIcon size={18} />
                                 </button>
@@ -265,7 +265,7 @@ const ResizableBottomDrawer = ({
                       </h2>
                     )}
                   </div>
-                  <div className="flex gap-2 items-center px-4 py-2 flex-shrink-0 border-l border-gray-700 bg-gray-800">
+                  <div className="flex gap-2 items-center px-4 py-2 flex-shrink-0 border-l border-ds-border bg-ds-surface">
                     {customActions && (
                       <div className="flex gap-2 items-center mr-2">
                         {customActions}
@@ -274,7 +274,7 @@ const ResizableBottomDrawer = ({
 
                     <button
                       onClick={toggleMinimize}
-                      className="flex items-center justify-center text-gray-400 hover:text-white hover:bg-gray-700 rounded p-1 w-6 h-6"
+                      className="flex items-center justify-center text-ds-text-muted hover:text-ds-text hover:bg-ds-surface-raised rounded p-1 w-6 h-6"
                     >
                       {minimized ? (
                         <MaximizeIcon size={18} />
@@ -285,7 +285,7 @@ const ResizableBottomDrawer = ({
 
                     <button
                       onClick={handleCloseClick}
-                      className="text-gray-400 hover:text-white hover:bg-gray-700 rounded p-1"
+                      className="text-ds-text-muted hover:text-ds-text hover:bg-ds-surface-raised rounded p-1"
                     >
                       <XMarkIcon size={18} />
                     </button>
@@ -294,10 +294,10 @@ const ResizableBottomDrawer = ({
 
                 {/* Resource Information Bar */}
                 {tabs && tabs.length > 0 && activeTabId && !minimized && (
-                  <div className="px-4 py-2 bg-gray-800 border-b border-gray-700">
+                  <div className="px-4 py-2 bg-ds-surface border-b border-ds-border">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center space-x-2">
-                        <span className="text-sm text-gray-300">
+                        <span className="text-sm text-ds-text-muted">
                           {(() => {
                             const activeTab = tabs.find(
                               (tab) => tab.id === activeTabId,
@@ -338,7 +338,7 @@ const ResizableBottomDrawer = ({
                         isEdit && (
                           <button
                             onClick={onSave}
-                            className="text-white bg-[#e76467ff] hover:bg-[#d55a5d] rounded px-3 py-1 text-sm font-medium transition-colors"
+                            className="text-ds-text bg-[#e76467ff] hover:bg-[#d55a5d] rounded px-3 py-1 text-sm font-medium transition-colors"
                           >
                             Save Changes
                           </button>
@@ -349,7 +349,7 @@ const ResizableBottomDrawer = ({
                         isEdit && (
                           <button
                             onClick={onSave}
-                            className="text-white bg-green-600 hover:bg-green-700 rounded px-3 py-1 text-sm font-medium transition-colors"
+                            className="text-ds-text-on-brand bg-ds-success hover:bg-ds-success/90 rounded px-3 py-1 text-sm font-medium transition-colors"
                           >
                             Deploy
                           </button>

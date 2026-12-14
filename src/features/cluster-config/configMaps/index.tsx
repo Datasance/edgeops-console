@@ -9,7 +9,7 @@ import { FeedbackContext } from "@/app/providers";
 import SlideOver from "@/components/ui/SlideOver";
 import AceEditor from "react-ace";
 import "ace-builds/src-noconflict/ace";
-import "ace-builds/src-noconflict/theme-tomorrow";
+import "ace-builds/src-noconflict/theme-tomorrow_night";
 import "ace-builds/src-noconflict/mode-yaml";
 import yaml from "js-yaml";
 import { useLocation } from "react-router-dom";
@@ -533,7 +533,7 @@ function ConfigMaps() {
 
                   <AceEditor
                     mode="yaml"
-                    theme="tomorrow"
+                    theme="tomorrow_night"
                     name={`editor-${key}`}
                     value={displayValue}
                     showPrintMargin={false}

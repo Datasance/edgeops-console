@@ -1,7 +1,7 @@
 {
   "name": "edgeops-console",
   "version": "1.1.4",
-  "description": "EdgeOps Console \u2014 cluster management UI for Eclipse ioFog  and Datasance PoT \\nCopyright (c) 2026 Datasance Teknoloji A.S.",
+  "description": "EdgeOps Console — cluster management UI for Eclipse ioFog  and Datasance PoT \\nCopyright (c) 2026 Datasance Teknoloji A.S.",
   "main": "index.js",
   "author": "Emirhan Durmus",
   "contributors": [
@@ -51,7 +51,6 @@
     "react-dnd": "^14.0.5",
     "react-dnd-html5-backend": "^14.0.0",
     "react-dom": "^19.2.4",
-    "react-json-view": "^1.21.3",
     "react-leaflet": "4.2.0",
     "react-loading-skeleton": "^3.4.0",
     "react-router": "^7.18.7",
@@ -70,6 +69,7 @@
     "lint:fix": "eslint src --fix",
     "sync:dds": "node scripts/dds/sync-dds.mjs",
     "check:dds": "node scripts/dds/check-dds.mjs",
+    "check:colours": "node scripts/design/check-colours.mjs",
     "format": "prettier --write \"src/**/*.{js,ts,tsx,json,css,scss,md}\"",
     "fix-all": "npm run lint:fix && npm run format"
   },

@@ -58,7 +58,7 @@ const StableTerminalTab: React.FC<StableTerminalTabProps> = ({
           backgroundColor: "#0d1117",
         }}
       >
-        <div className="text-gray-400">Starting terminal session...</div>
+        <div className="text-ds-text-muted">Starting terminal session...</div>
       </div>
     );
   }
