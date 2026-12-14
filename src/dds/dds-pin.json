@@ -1,10 +1,10 @@
 {
   "repository": "Datasance/dds",
-  "commit": "9632d5bb9c6e962f4b6144ec8a1b32a16fa2fbfe",
+  "commit": "e19d86c025bbf79a8dac0d399e0dd0027c63b659",
   "files": {
     "src/dds/tokens.css": {
       "from": "tokens/tokens.css",
-      "sha256": "109d04639f0392ffba77be15bed03140fcc827f7dd5693dfe459033d402a362f"
+      "sha256": "c2490dd4a1fcfc441656754cde8462bfd7439975d994cd8e17941d698a774629"
     },
     "src/dds/dds.css": {
       "from": "components/dds.css",

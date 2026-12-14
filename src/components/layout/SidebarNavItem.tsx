@@ -75,7 +75,7 @@ export default function SidebarNavItem({
       aria-current={isItemActive ? "page" : undefined}
       className={[
         sidebarLinkBase,
-        nested && !collapsed ? "pl-10" : "",
+        nested && !collapsed ? "pl-8" : "",
         collapsed ? "justify-center px-2" : "",
         isItemActive ? linkActive : sidebarLinkInactive,
       ]
