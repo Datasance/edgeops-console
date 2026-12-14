@@ -23,8 +23,8 @@ export const FILES = {
   "diagrams/archify/fonts/Geist-Variable.woff2": "src/dds/fonts/Geist-Variable.woff2",
   "diagrams/archify/fonts/GeistMono-Variable.woff2": "src/dds/fonts/GeistMono-Variable.woff2",
   "diagrams/archify/fonts/OFL.txt": "src/dds/fonts/OFL.txt",
-  "logo/symbol/cairn-dark.svg": "src/assets/branding/datasance/cairn-dark.svg",
-  "logo/symbol/cairn.svg": "src/assets/branding/datasance/cairn-light.svg",
+  "logo/symbol/cairn-24-dark.svg": "src/assets/branding/datasance/cairn-24-dark.svg",
+  "logo/symbol/cairn-24.svg": "src/assets/branding/datasance/cairn-24-light.svg",
   "logo/lockups/datasance/datasance-horizontal-dark.svg":
     "src/assets/branding/datasance/datasance-horizontal-dark.svg",
   "logo/lockups/datasance/datasance-horizontal-light.svg":
