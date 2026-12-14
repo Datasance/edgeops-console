@@ -1,3 +1,4 @@
+import { useColorTheme } from "@/hooks/useColorTheme";
 import React, { type FC, type ReactNode } from "react";
 import {
   LOGO_ALT_TEXT,
@@ -16,19 +17,26 @@ type AuthFrameProps = {
  * dds page ground, a bordered surface card, the flavour's mark and the
  * product name.
  */
-const AuthFrame: FC<AuthFrameProps> = ({ maxWidth = 420, children }) => (
-  <main className="min-h-screen flex items-center justify-center bg-ds-bg p-4">
-    <div
-      className="w-full rounded-ds-lg border border-ds-border bg-ds-surface p-8"
-      style={{ maxWidth }}
-    >
-      <div className="mb-8 flex flex-col items-center gap-3">
-        <img src={loginLogomark} alt={LOGO_ALT_TEXT} className="h-10" />
-        <p className="ds-label-sm">{PRODUCT_NAME}</p>
+const AuthFrame: FC<AuthFrameProps> = ({ maxWidth = 420, children }) => {
+  const [colorTheme] = useColorTheme();
+  return (
+    <main className="min-h-screen flex items-center justify-center bg-ds-bg p-4">
+      <div
+        className="w-full rounded-ds-lg border border-ds-border bg-ds-surface p-8"
+        style={{ maxWidth }}
+      >
+        <div className="mb-8 flex flex-col items-center gap-3">
+          <img
+            src={loginLogomark(colorTheme)}
+            alt={LOGO_ALT_TEXT}
+            className="h-10"
+          />
+          <p className="ds-label-sm">{PRODUCT_NAME}</p>
+        </div>
+        {children}
       </div>
-      {children}
-    </div>
-  </main>
-);
+    </main>
+  );
+};
 
 export default AuthFrame;

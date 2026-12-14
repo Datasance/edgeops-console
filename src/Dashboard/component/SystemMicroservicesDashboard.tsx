@@ -8,6 +8,9 @@ import {
   formatMicroserviceCpuDisplay,
   formatMillicoreAxisLabel,
 } from "@/lib/formatting/resourceMetrics";
+import PlatformIcon from "@/components/ui/PlatformIcon";
+import { chartUiColors } from "@/lib/theme/tokens";
+import { useColorTheme } from "@/hooks/useColorTheme";
 
 const RESOURCE_CHART_CPU_NOTE =
   "CPU axis in millicores (1000m = 1 core)";
@@ -23,12 +26,16 @@ interface SystemMicroservicesDashboardProps {
 const SystemMicroservicesDashboard: React.FC<
   SystemMicroservicesDashboardProps
 > = ({ systemApplications, reducedAgents, title }) => {
+  const [colorTheme] = useColorTheme();
+  // Re-read dds tokens after a theme switch.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const ui = React.useMemo(() => chartUiColors(), [colorTheme]);
   if (!systemApplications) {
     return (
-      <div className="bg-ds-surface-raised backdrop-blur-sm border border-ds-border/50 rounded-2xl p-6 shadow-2xl w-full h-full flex flex-col">
+      <div className="rounded-ds-lg border border-ds-border bg-ds-surface p-6 w-full h-full flex flex-col">
         <div className="flex items-center justify-center h-64">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-500 mx-auto mb-4"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-ds-accent mx-auto mb-4"></div>
             <p className="text-ds-text-muted text-lg">
               Loading system microservices data...
             </p>
@@ -50,7 +57,7 @@ const SystemMicroservicesDashboard: React.FC<
 
   if (totalMicroservices === 0) {
     return (
-      <div className="bg-ds-surface-raised backdrop-blur-sm border border-ds-border/50 rounded-2xl p-6 shadow-2xl w-full h-full flex flex-col">
+      <div className="rounded-ds-lg border border-ds-border bg-ds-surface p-6 w-full h-full flex flex-col">
         <div className="flex items-center justify-center h-64">
           <div className="text-center">
             <div className="text-6xl mb-4 text-ds-text-muted">
@@ -115,7 +122,7 @@ const SystemMicroservicesDashboard: React.FC<
               label: "System Services",
               fontSize: "16px",
               fontWeight: "600",
-              color: "#ffffff",
+              color: ui.text,
               formatter: function () {
                 return totalMicroservices.toString();
               },
@@ -141,7 +148,7 @@ const SystemMicroservicesDashboard: React.FC<
     },
     legend: {
       labels: {
-        colors: "#e5e7eb",
+        colors: ui.text,
         fontSize: "14px",
         fontWeight: "500",
       },
@@ -156,7 +163,7 @@ const SystemMicroservicesDashboard: React.FC<
     stroke: {
       show: true,
       width: 2,
-      colors: ["#1f2937"],
+      colors: [ui.surface],
     },
   };
 
@@ -259,13 +266,13 @@ const SystemMicroservicesDashboard: React.FC<
             uniqueStatuses[seriesIndex] as keyof typeof StatusColor
           ] || StatusColor.UNKNOWN;
         return `
-          <div style="padding:12px; color:#fff; font-family: Inter, system-ui, sans-serif; background: rgba(0,0,0,0.8); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
-            <div style="font-weight: 600; font-size: 16px; margin-bottom: 8px; color: #f3f4f6;">${point.name}</div>
-            <div style="margin-bottom: 4px;"><span style="color: #9ca3af;">Application:</span> <span style="color: #f3f4f6; font-weight: 500;">${point.applicationName ?? "—"}</span></div>
-            <div style="margin-bottom: 4px;"><span style="color: #9ca3af;">Edge node:</span> <span style="color: #f3f4f6; font-weight: 500;">${point.edgeNodeName ?? "—"}</span></div>
-            <div style="margin-bottom: 4px;"><span style="color: #9ca3af;">Status:</span> <span style="color: ${statusColor}; font-weight: 500;">${uniqueStatuses[seriesIndex]}</span></div>
-            <div style="margin-bottom: 4px;"><span style="color: #9ca3af;">CPU:</span> <span style="color: #f3f4f6; font-weight: 500;">${formatMicroserviceCpuDisplay(point.cpuUsageUnits, point.cpus)}</span></div>
-            <div><span style="color: #9ca3af;">Memory:</span> <span style="color: #f3f4f6; font-weight: 500;">${point.y.toFixed(0)} MB</span></div>
+          <div style="padding:12px; color:${ui.text}; font-family: Geist, system-ui, sans-serif; background: ${ui.raised}; border-radius: 8px; border: 1px solid ${ui.border};">
+            <div style="font-weight: 600; font-size: 16px; margin-bottom: 8px; color: ${ui.text};">${point.name}</div>
+            <div style="margin-bottom: 4px;"><span style="color: ${ui.muted};">Application:</span> <span style="color: ${ui.text}; font-weight: 500;">${point.applicationName ?? "—"}</span></div>
+            <div style="margin-bottom: 4px;"><span style="color: ${ui.muted};">Edge node:</span> <span style="color: ${ui.text}; font-weight: 500;">${point.edgeNodeName ?? "—"}</span></div>
+            <div style="margin-bottom: 4px;"><span style="color: ${ui.muted};">Status:</span> <span style="color: ${statusColor}; font-weight: 500;">${uniqueStatuses[seriesIndex]}</span></div>
+            <div style="margin-bottom: 4px;"><span style="color: ${ui.muted};">CPU:</span> <span style="color: ${ui.text}; font-weight: 500;">${formatMicroserviceCpuDisplay(point.cpuUsageUnits, point.cpus)}</span></div>
+            <div><span style="color: ${ui.muted};">Memory:</span> <span style="color: ${ui.text}; font-weight: 500;">${point.y.toFixed(0)} MB</span></div>
           </div>
         `;
       },
@@ -278,7 +285,7 @@ const SystemMicroservicesDashboard: React.FC<
       title: {
         text: "CPU usage (millicores)",
         style: {
-          color: "#e5e7eb",
+          color: ui.text,
           fontSize: "14px",
           fontWeight: "600",
         },
@@ -286,7 +293,7 @@ const SystemMicroservicesDashboard: React.FC<
       },
       labels: {
         style: {
-          colors: "#9ca3af",
+          colors: ui.muted,
           fontSize: "12px",
           fontWeight: "500",
         },
@@ -294,11 +301,11 @@ const SystemMicroservicesDashboard: React.FC<
       },
       axisBorder: {
         show: true,
-        color: "#374151",
+        color: ui.border,
       },
       axisTicks: {
         show: true,
-        color: "#374151",
+        color: ui.border,
       },
     },
     yaxis: {
@@ -308,14 +315,14 @@ const SystemMicroservicesDashboard: React.FC<
       title: {
         text: "Memory Usage (MB)",
         style: {
-          color: "#e5e7eb",
+          color: ui.text,
           fontSize: "14px",
           fontWeight: "600",
         },
       },
       labels: {
         style: {
-          colors: "#9ca3af",
+          colors: ui.muted,
           fontSize: "12px",
           fontWeight: "500",
         },
@@ -323,17 +330,17 @@ const SystemMicroservicesDashboard: React.FC<
       },
       axisBorder: {
         show: true,
-        color: "#374151",
+        color: ui.border,
       },
       axisTicks: {
         show: true,
-        color: "#374151",
+        color: ui.border,
       },
     },
     legend: {
       show: true,
       labels: {
-        colors: "#e5e7eb",
+        colors: ui.text,
         fontSize: "14px",
         fontWeight: "500",
       },
@@ -345,7 +352,7 @@ const SystemMicroservicesDashboard: React.FC<
     theme: { mode: "dark" as const },
     grid: {
       show: true,
-      borderColor: "#374151",
+      borderColor: ui.border,
       strokeDashArray: 3,
       xaxis: {
         lines: {
@@ -361,17 +368,17 @@ const SystemMicroservicesDashboard: React.FC<
   };
 
   return (
-    <div className="bg-ds-surface-raised backdrop-blur-sm border border-ds-border/50 rounded-2xl p-6 shadow-2xl w-full h-full flex flex-col hover:bg-ds-surface-raised transition-all duration-300">
+    <div className="rounded-ds-lg border border-ds-border bg-ds-surface p-6 w-full h-full flex flex-col">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg flex items-center justify-center">
-            <ServerCog className="w-6 h-6 text-ds-text" strokeWidth={2} />
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-ds-md border border-ds-border bg-ds-surface-raised">
+            <PlatformIcon name="system-microservice" size={24} />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-ds-text">
+            <h2 className="text-xl font-semibold text-ds-text">
               {`${title}${totalMicroservices !== 1 ? "s" : ""}`}
-            </h1>
+            </h2>
             <p className="text-ds-text-muted text-sm">
               System infrastructure microservices
             </p>

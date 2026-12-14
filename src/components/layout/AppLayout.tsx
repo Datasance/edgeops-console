@@ -1,7 +1,7 @@
 import React from "react";
 import { HashRouter, useLocation } from "react-router-dom";
 
-import { useController, useTerminal, WorkbenchProvider } from "@/app/providers";
+import { useController, WorkbenchProvider } from "@/app/providers";
 import RuntimePollingBridge from "@/app/providers/RuntimePollingBridge";
 import ResourceStorePollingBridge from "@/app/providers/ResourceStorePollingBridge";
 import WorkbenchPanelStack from "@/app/providers/Workbench/WorkbenchPanelStack";
@@ -48,7 +48,6 @@ export default function AppLayout() {
   const { status, request } = useController();
   const authMode = getAuthMode();
   const isEmbeddedAuth = authMode === "embedded";
-  const { isDrawerOpen } = useTerminal();
   const [collapsed, setCollapsed] = React.useState(true);
   const [isPinned, setIsPinned] = React.useState(false);
   const [isNatsEnabled, setIsNatsEnabled] = React.useState(false);
@@ -209,12 +208,10 @@ export default function AppLayout() {
             <div
               className="flex flex-col flex-1 min-w-0 min-h-0 px-3 pt-0 md:px-5 md:pt-6 bg-ds-bg overflow-hidden"
               style={{
-                height: isDrawerOpen
-                  ? "calc(100vh - var(--terminal-drawer-height, 40px))"
-                  : "100vh",
-                maxHeight: isDrawerOpen
-                  ? "calc(100vh - var(--terminal-drawer-height, 40px))"
-                  : "100vh",
+                // The bottom drawer (exec terminal or logs) publishes its height;
+                // 0px when closed. Shrinking here keeps the last table rows reachable.
+                height: "calc(100dvh - var(--terminal-drawer-height, 0px))",
+                maxHeight: "calc(100dvh - var(--terminal-drawer-height, 0px))",
               }}
             >
               {isMobile ? (

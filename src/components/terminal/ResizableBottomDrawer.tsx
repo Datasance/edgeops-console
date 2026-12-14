@@ -184,7 +184,7 @@ const ResizableBottomDrawer = ({
                 left: leftOffset > 0 ? `${leftOffset}px` : "0px",
                 width: leftOffset > 0 ? `calc(100% - ${leftOffset}px)` : "100%",
                 height: height,
-                backgroundColor: "#1f2937",
+                backgroundColor: "var(--ds-surface)",
                 zIndex: 51,
                 pointerEvents: "auto",
               }}
@@ -194,8 +194,8 @@ const ResizableBottomDrawer = ({
                 style={{
                   height: "100%",
                   width: "100%",
-                  borderLeft: leftOffset > 0 ? "1px solid #6b7280" : "none",
-                  backgroundColor: "#1f2937",
+                  borderLeft: leftOffset > 0 ? "1px solid var(--ds-border)" : "none",
+                  backgroundColor: "var(--ds-surface)",
                   boxShadow:
                     "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)",
                 }}
@@ -338,7 +338,7 @@ const ResizableBottomDrawer = ({
                         isEdit && (
                           <button
                             onClick={onSave}
-                            className="text-ds-text bg-[#e76467ff] hover:bg-[#d55a5d] rounded px-3 py-1 text-sm font-medium transition-colors"
+                            className="ds-btn ds-btn--primary ds-btn--sm"
                           >
                             Save Changes
                           </button>

@@ -112,7 +112,7 @@ export default function TopologyNodeSlideOver({
       }
       titleExtra={
         detail ? (
-          <span className="inline-flex text-cyan-300">
+          <span className="inline-flex text-ds-accent">
             <TopologyNodeIcon node={detail} layer={layer} size={18} />
           </span>
         ) : null

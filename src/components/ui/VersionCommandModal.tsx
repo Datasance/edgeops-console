@@ -119,7 +119,7 @@ const VersionCommandModal: React.FC<VersionCommandModalProps> = ({
               {!isReadyToUpgrade && !isReadyToRollback && (
                 <div className="mb-4 rounded border border-ds-border-input bg-ds-surface-raised px-3 py-2 text-sm text-ds-text">
                   This agent is not ready to upgrade or rollback. Check the
-                  readiness flags on the agent details panel.
+                  readiness flags on the Edgelet details panel.
                 </div>
               )}
 

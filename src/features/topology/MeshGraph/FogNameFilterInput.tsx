@@ -71,17 +71,17 @@ export default function FogNameFilterInput({
   };
 
   return (
-    <div className="flex min-w-[240px] max-w-lg flex-1 flex-wrap items-center gap-1.5 rounded-lg border border-ds-border-strong bg-ds-surface px-2 py-1.5 focus-within:border-cyan-500">
+    <div className="flex min-w-[240px] max-w-lg flex-1 flex-wrap items-center gap-1.5 rounded-lg border border-ds-border-strong bg-ds-surface px-2 py-1.5 focus-within:border-ds-focus">
       {fogNames.map((name) => (
         <span
           key={name}
-          className="inline-flex items-center gap-1 rounded-full border border-cyan-400/40 bg-cyan-500/15 px-2 py-0.5 text-xs text-cyan-100"
+          className="inline-flex items-center gap-1 rounded-full border border-ds-accent/40 bg-ds-accent/15 px-2 py-0.5 text-xs text-ds-accent-strong"
         >
           {name}
           <button
             type="button"
             aria-label={`Remove ${name} filter`}
-            className="rounded-full p-0.5 text-cyan-200/80 hover:bg-cyan-500/20 hover:text-ds-text"
+            className="rounded-full p-0.5 text-ds-accent-strong hover:bg-ds-accent/20 hover:text-ds-text"
             onClick={() => removeFogName(name)}
           >
             <X size={12} />

@@ -154,7 +154,7 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
         return;
       }
 
-      pushFeedback({ message: "Agent Rebooted", type: "success" });
+      pushFeedback({ message: "Edgelet rebooted", type: "success" });
       setShowResetConfirmModal(false);
     } catch (e: any) {
       pushFeedback({ message: e.message, type: "error", uuid: "error" });
@@ -173,7 +173,7 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
         return;
       }
 
-      pushFeedback({ message: "Agent Deleted", type: "success" });
+      pushFeedback({ message: "Edgelet deleted", type: "success" });
       setShowDeleteConfirmModal(false);
     } catch (e: any) {
       pushFeedback({ message: e.message, type: "error", uuid: "error" });
@@ -192,7 +192,7 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
         return;
       }
 
-      pushFeedback({ message: "Agent Pruned", type: "success" });
+      pushFeedback({ message: "Edgelet pruned", type: "success" });
       setShowCleanConfirmModal(false);
     } catch (e: any) {
       pushFeedback({ message: e.message, type: "error", uuid: "error" });
@@ -324,7 +324,7 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
         });
 
         addTerminalSession({
-          title: `Agent Shell: ${selectedNode?.name}`,
+          title: `Edgelet shell: ${selectedNode?.name}`,
           socketUrl: "",
           authToken: auth?.user?.access_token,
           microserviceUuid: selectedNode.uuid,
@@ -490,7 +490,7 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
     const yamlString = dumpAgentYAML(selectedNode);
 
     addYamlSession({
-      title: `AgentConfig YAML: ${selectedNode?.name}`,
+      title: `Edgelet config YAML: ${selectedNode?.name}`,
       content: yamlString,
       isDirty: false,
       onSave: async (content: string) => {
@@ -504,7 +504,7 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
       <SlideOver
         open={open}
         onClose={onClose}
-        title={selectedNode?.name || "Agent Details"}
+        title={selectedNode?.name || "Edgelet details"}
         data={selectedNode}
         fields={slideOverFields}
         onRestart={() => setShowResetConfirmModal(true)}
@@ -525,7 +525,7 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
         onCancel={() => setShowResetConfirmModal(false)}
         onConfirm={handleRestart}
         title={`Restart ${selectedNode?.name}`}
-        message={"This action will restart the agent node."}
+        message={"This action restarts the Edgelet node."}
         cancelLabel={"Cancel"}
         confirmLabel={"Restart"}
         confirmColor="bg-blue"
@@ -534,12 +534,12 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
         open={showDeleteConfirmModal}
         onCancel={() => setShowDeleteConfirmModal(false)}
         onConfirm={handleDelete}
-        title={`Deleting Agent ${selectedNode?.name}`}
+        title={`Deleting Edgelet ${selectedNode?.name}`}
         warning={
           selectedNodeIsCritical ? CRITICAL_AGENT_DELETE_WARNING : undefined
         }
         message={
-          "This action will remove the agent from the system. All microservices and applications running on this agent will be deleted. This is not reversible."
+          "This action removes the Edgelet from the cluster. All microservices and applications running on this Edgelet are deleted. This cannot be undone."
         }
         cancelLabel={"Cancel"}
         confirmLabel={"Delete"}
@@ -576,7 +576,7 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
         open={showCleanConfirmModal}
         onCancel={() => setShowCleanConfirmModal(false)}
         onConfirm={handleClean}
-        title={`Pruning Agent ${selectedNode?.name}`}
+        title={`Pruning Edgelet ${selectedNode?.name}`}
         message={AGENT_PRUNE_CONFIRM_MESSAGE}
         cancelLabel={"Cancel"}
         confirmLabel={"Prune"}

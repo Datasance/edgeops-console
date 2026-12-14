@@ -1,3 +1,4 @@
+import { useColorTheme } from "@/hooks/useColorTheme";
 import { Menu as MenuIcon } from "lucide-react";
 
 import {
@@ -16,6 +17,7 @@ export default function MobileTopBar({
   isMenuOpen,
   onOpenMenu,
 }: MobileTopBarProps) {
+  const [colorTheme] = useColorTheme();
   return (
     <header className="-mx-3 mb-3 flex h-14 shrink-0 items-center gap-2 border-b border-ds-border bg-ds-bg-subtle px-3">
       <button
@@ -29,7 +31,7 @@ export default function MobileTopBar({
         <MenuIcon size={20} strokeWidth={1.5} />
       </button>
       <img
-        src={sidebarLogomark}
+        src={sidebarLogomark(colorTheme)}
         className="size-6 shrink-0"
         alt={LOGO_ALT_TEXT}
       />

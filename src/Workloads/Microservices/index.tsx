@@ -58,6 +58,11 @@ import {
   toVolumeMappingRow,
 } from "./volumeMappingRows";
 import { formatStatusLabel } from "@/lib/formatting/statusLabel";
+import ScopeFilter, {
+  applyScope,
+  scopeOptions,
+  useStoredScope,
+} from "@/components/ui/ScopeFilter";
 
 function MicroservicesList() {
   const { data, refreshData } = useData();
@@ -100,6 +105,25 @@ function MicroservicesList() {
       return ((a.name ?? "") as string).localeCompare((b.name ?? "") as string);
     });
   }, [flattenedMicroservices, data?.reducedAgents?.byUUID]);
+  const [appScope, setAppScope] = useStoredScope("microservices.applications");
+  const [edgeletScope, setEdgeletScope] = useStoredScope("microservices.edgelets");
+  const appOptions = React.useMemo(
+    () => scopeOptions(sortedMicroservices, (row: any) => row.appName),
+    [sortedMicroservices],
+  );
+  const edgeletOptions = React.useMemo(
+    () => scopeOptions(sortedMicroservices, (row: any) => row.agentName),
+    [sortedMicroservices],
+  );
+  const scopedMicroservices = React.useMemo(
+    () =>
+      applyScope(
+        applyScope(sortedMicroservices, appScope, (row: any) => row.appName),
+        edgeletScope,
+        (row: any) => row.agentName,
+      ),
+    [sortedMicroservices, appScope, edgeletScope],
+  );
   const [showStartStopConfirmModal, setShowStartStopConfirmModal] =
     useState(false);
   const location = useLocation();
@@ -1373,9 +1397,30 @@ function MicroservicesList() {
       <h1 className="text-2xl font-bold mb-4 text-ds-text border-b border-ds-border pb-2">
         Microservices List
       </h1>
+      <div className="mb-3 flex flex-wrap items-end gap-3">
+        <ScopeFilter
+          label="Application"
+          noun="applications"
+          options={appOptions}
+          selected={appScope}
+          onChange={setAppScope}
+        />
+        <ScopeFilter
+          label="Edgelet"
+          noun="Edgelets"
+          options={edgeletOptions}
+          selected={edgeletScope}
+          onChange={setEdgeletScope}
+        />
+        {appScope.length + edgeletScope.length > 0 ? (
+          <p className="pb-2 text-sm text-ds-text-muted">
+            Showing {scopedMicroservices.length} of {sortedMicroservices.length}
+          </p>
+        ) : null}
+      </div>
       <CustomDataTable
         columns={columns}
-        data={sortedMicroservices}
+        data={scopedMicroservices}
         getRowKey={(row: any) => row.uuid}
         uploadDropzone
         uploadFunction={processUnifiedYaml}
