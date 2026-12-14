@@ -1,11 +1,11 @@
 import React from "react";
 import { formatDistanceToNow } from "date-fns";
-import { Server } from "lucide-react";
 import {
   getControllerDisplayStatus,
   type ClusterController,
 } from "@/lib/clusterControllerStatus";
 import PlatformIcon from "@/components/ui/PlatformIcon";
+import { DashboardStateMessage } from "./DashboardState";
 
 interface ClusterControllersDashboardProps {
   controllers: ClusterController[];
@@ -58,20 +58,13 @@ const ClusterControllersDashboard: React.FC<ClusterControllersDashboardProps> = 
             </h2>
           </div>
         </div>
-        <div className="flex items-center justify-center h-48">
-          <div className="text-center">
-            <Server
-              className="w-16 h-16 text-ds-text-muted mx-auto mb-4"
-              strokeWidth={1.5}
-            />
-            <p className="text-ds-text-muted text-lg mb-2">
-              No cluster controllers registered
-            </p>
-            <p className="text-ds-text-subtle text-sm">
-              No controller instances are currently registered in the cluster
-            </p>
-          </div>
-        </div>
+        <DashboardStateMessage
+          icon="controller"
+          kind="empty"
+          title="No cluster controllers registered"
+          detail="No Controller instances are registered in the cluster yet."
+          heightClass="h-48"
+        />
       </div>
     );
   }

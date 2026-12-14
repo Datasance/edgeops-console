@@ -522,7 +522,7 @@ export const buildAgentSlideOverFields = (
           <CustomDataTable
             columns={localColumns}
             data={node.volumeMounts}
-            getRowKey={(row: any) => row.uuid}
+            getRowKey={(row: any) => row.uuid ?? row.name}
           />
         );
       },
@@ -909,7 +909,7 @@ export const buildAgentSlideOverFields = (
                     color: textColor,
                   }}
                 >
-                  {row.isActivated ? "ACTIVE" : "INACTIVE"}
+                  {row.isActivated ? "Active" : "Inactive"}
                 </span>
               );
             },
@@ -920,7 +920,7 @@ export const buildAgentSlideOverFields = (
           <CustomDataTable
             columns={localColumns}
             data={agentApplications}
-            getRowKey={(row: any) => row.uuid}
+            getRowKey={(row: any) => row.id ?? row.name}
           />
         );
       },
@@ -1083,7 +1083,7 @@ export const buildAgentSlideOverFields = (
                     color: textColor,
                   }}
                 >
-                  {row.isActivated ? "ACTIVE" : "INACTIVE"}
+                  {row.isActivated ? "Active" : "Inactive"}
                 </span>
               );
             },
@@ -1094,7 +1094,7 @@ export const buildAgentSlideOverFields = (
           <CustomDataTable
             columns={localColumns}
             data={agentApplications}
-            getRowKey={(row: any) => row.uuid}
+            getRowKey={(row: any) => row.id ?? row.name}
           />
         );
       },

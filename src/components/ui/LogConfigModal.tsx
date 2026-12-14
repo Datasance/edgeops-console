@@ -204,6 +204,8 @@ const LogConfigModal: React.FC<LogConfigModalProps> = ({
                 </Dialog.Title>
                 <button
                   onClick={onClose}
+                  type="button"
+                  aria-label="Close"
                   className="text-ds-text-subtle hover:text-ds-text transition"
                 >
                   <CloseOutlinedIcon fontSize="small" />
@@ -338,6 +340,8 @@ const LogConfigModal: React.FC<LogConfigModalProps> = ({
               <div className="flex justify-end space-x-2">
                 <button
                   onClick={onClose}
+                  type="button"
+                  aria-label="Close"
                   className="px-4 py-2 border border-ds-border-strong bg-transparent text-ds-text hover:bg-ds-surface-raised rounded"
                 >
                   Cancel

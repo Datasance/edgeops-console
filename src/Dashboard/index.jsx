@@ -14,7 +14,7 @@ export function overallHealth (running, total) {
 }
 
 const Dashboard = () => {
-  const { data } = useData()
+  const { data, loading } = useData()
 
   // Calculate key metrics
   const agentData = Object.values(data?.reducedAgents?.byName || [])
@@ -114,16 +114,19 @@ const Dashboard = () => {
           )}
           <AgentDashboard
             agentData={agentData}
+            loading={loading}
           />
           <MicroservicesDashboard
             applications={data?.applications}
             reducedAgents={data?.reducedAgents}
             title='Microservice'
+            loading={loading}
           />
           <SystemMicroservicesDashboard
             systemApplications={data?.systemApplications}
             reducedAgents={data?.reducedAgents}
             title='System Microservice'
+            loading={loading}
           />
         </div>
       </div>

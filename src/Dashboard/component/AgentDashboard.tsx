@@ -1,5 +1,4 @@
 import React from "react";
-import { Cpu } from "lucide-react";
 import ResponsiveApexChart from "@/components/ui/ResponsiveApexChart";
 import { StatusColor, StatusType } from "@/lib/constants/Enums/StatusColor";
 import {
@@ -15,6 +14,7 @@ import {
 } from "@/lib/formatting/resourceMetrics";
 import { formatStatusLabel } from "@/lib/formatting/statusLabel";
 import PlatformIcon from "@/components/ui/PlatformIcon";
+import DashboardStateCard from "./DashboardState";
 import { chartUiColors } from "@/lib/theme/tokens";
 import { useColorTheme } from "@/hooks/useColorTheme";
 
@@ -33,44 +33,33 @@ interface AgentData {
 
 interface AgentDashboardProps {
   agentData: Record<string, AgentData> | undefined;
+  /** True until the first load from the Controller has finished. */
+  loading?: boolean;
 }
 
-const AgentDashboard: React.FC<AgentDashboardProps> = ({ agentData }) => {
+const AgentDashboard: React.FC<AgentDashboardProps> = ({ agentData, loading }) => {
   const [colorTheme] = useColorTheme();
   // Re-read dds tokens after a theme switch.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const ui = React.useMemo(() => chartUiColors(), [colorTheme]);
-  if (!agentData) {
+  if (!agentData || (loading && Object.keys(agentData).length === 0)) {
     return (
-      <div className="rounded-ds-lg border border-ds-border bg-ds-surface p-6 w-full h-full flex flex-col">
-        <div className="flex items-center justify-center h-64">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-ds-focus mx-auto mb-4"></div>
-            <p className="text-ds-text-muted text-lg">Loading Edgelet data...</p>
-          </div>
-        </div>
-      </div>
+      <DashboardStateCard
+        icon="edgelet-node"
+        kind="loading"
+        title="Loading Edgelets…"
+      />
     );
   }
 
-  if (agentData && Object.keys(agentData).length === 0) {
+  if (Object.keys(agentData).length === 0) {
     return (
-      <div className="rounded-ds-lg border border-ds-border bg-ds-surface p-6 w-full h-full flex flex-col">
-        <div className="flex items-center justify-center h-64">
-          <div className="text-center">
-            <div className="mb-4">
-              <Cpu
-                className="w-16 h-16 text-ds-text-muted mx-auto"
-                strokeWidth={1.5}
-              />
-            </div>
-            <p className="text-ds-text-muted text-lg mb-2">No Edgelets found</p>
-            <p className="text-ds-text-subtle text-sm">
-              No agent data is currently available
-            </p>
-          </div>
-        </div>
-      </div>
+      <DashboardStateCard
+        icon="edgelet-node"
+        kind="empty"
+        title="No Edgelets found"
+        detail="No Edgelet data is available yet."
+      />
     );
   }
 
@@ -172,7 +161,7 @@ const AgentDashboard: React.FC<AgentDashboardProps> = ({ agentData }) => {
   };
 
   const bubbleSeries = Object.keys(statusGroups).map((status) => ({
-    name: status,
+    name: formatStatusLabel(status),
     color: StatusColor[status as keyof typeof StatusColor] || ui.text,
     data: statusGroups[status].map((agent) => ({
       x: cpuUnitsToMillicores(agent.cpuUsage),

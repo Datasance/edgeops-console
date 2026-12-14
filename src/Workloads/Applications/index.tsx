@@ -346,7 +346,7 @@ function ApplicationList() {
               color: textColor,
             }}
           >
-            {row.isActivated ? "ACTIVE" : "INACTIVE"}
+            {row.isActivated ? "Active" : "Inactive"}
           </span>
         );
       },
@@ -385,7 +385,7 @@ function ApplicationList() {
               color: textColor,
             }}
           >
-            {row.isActivated ? "ACTIVE" : "INACTIVE"}
+            {row.isActivated ? "Active" : "Inactive"}
           </span>
         );
       },
@@ -640,10 +640,10 @@ function ApplicationList() {
         open={showStartStopConfirmModal}
         onCancel={() => setShowStartStopConfirmModal(false)}
         onConfirm={handleStartStop}
-        title={`${!selectedApplication?.isActivated ? "ACTIVE" : "INACTIVE"} ${selectedApplication?.name}`}
+        title={`${!selectedApplication?.isActivated ? "Activate" : "Deactivate"} ${selectedApplication?.name}`}
         message={`Are you sure you want to ${!selectedApplication?.isActivated ? "start" : "stop"} this application?`}
         cancelLabel={"Cancel"}
-        confirmLabel={`${!selectedApplication?.isActivated ? "ACTIVE" : "INACTIVE"}`}
+        confirmLabel={!selectedApplication?.isActivated ? "Activate" : "Deactivate"}
       />
     </div>
   );
