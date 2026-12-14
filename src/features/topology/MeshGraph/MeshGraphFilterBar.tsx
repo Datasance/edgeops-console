@@ -44,7 +44,7 @@ function chipClass(active: boolean): string {
   return [
     "rounded-full border px-2.5 py-1 text-xs transition-colors",
     active
-      ? "border-cyan-400/60 bg-cyan-500/20 text-cyan-100"
+      ? "border-ds-accent bg-ds-accent/15 text-ds-accent-strong"
       : "border-ds-border-strong bg-ds-surface/80 text-ds-text-muted hover:bg-ds-surface-raised/80",
   ].join(" ");
 }
@@ -102,14 +102,14 @@ export default function MeshGraphFilterBar({
           </span>
         ))}
         {degradedCount > 0 ? (
-          <span className="rounded bg-amber-500/20 px-2 py-0.5 text-ds-warning">
+          <span className="rounded bg-ds-warning-bg px-2 py-0.5 text-ds-warning">
             {degradedCount} degraded
           </span>
         ) : (
           <span className="text-ds-text-subtle">All Edgelets running</span>
         )}
         {isFocused ? (
-          <span className="rounded bg-cyan-500/20 px-2 py-0.5 text-cyan-100">
+          <span className="rounded bg-ds-accent/15 px-2 py-0.5 text-ds-accent-strong">
             Neighborhood focus
           </span>
         ) : (
@@ -148,7 +148,7 @@ export default function MeshGraphFilterBar({
         {canSearchFocus ? (
           <button
             type="button"
-            className="inline-flex items-center gap-1 rounded-lg border border-cyan-700/60 bg-cyan-900/30 px-2.5 py-1.5 text-xs text-cyan-100 hover:bg-cyan-900/50"
+            className="inline-flex items-center gap-1 rounded-lg border border-ds-accent/50 bg-ds-accent/10 px-2.5 py-1.5 text-xs text-ds-accent-strong hover:bg-ds-accent/20"
             onClick={onSearchFocus}
             title="Focus graph on the first matching node"
           >

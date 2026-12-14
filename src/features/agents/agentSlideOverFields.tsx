@@ -36,7 +36,7 @@ import { formatStatusLabel } from "@/lib/formatting/statusLabel";
 function noneFoundForAgent(resource: string) {
   return (
     <div className="text-sm text-ds-text-muted">
-      No {resource} found for this agent.
+      No {resource} found on this Edgelet.
     </div>
   );
 }
@@ -268,7 +268,7 @@ export const buildAgentSlideOverFields = (
       },
     },
     {
-      label: "Agent Details",
+      label: "Edgelet details",
       render: () => "",
       isSectionHeader: true,
     },
@@ -453,7 +453,7 @@ export const buildAgentSlideOverFields = (
         if (!node.volumeMounts || node.volumeMounts === 0) {
           return (
             <div className="text-sm text-ds-text-muted">
-              No volume mounts found for this agent.
+              No volume mounts found on this Edgelet.
             </div>
           );
         }
@@ -806,10 +806,10 @@ export const buildAgentSlideOverFields = (
       },
     },
     {
-      label: "Runtime Agent Phase",
+      label: "Runtime Edgelet phase",
       render: (row: any) =>
         row.runtimeAgentPhase ? (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-900/50 text-ds-link border border-blue-700/50">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-ds-info-bg text-ds-info border border-ds-info/40">
             {row.runtimeAgentPhase}
           </span>
         ) : (
@@ -871,7 +871,7 @@ export const buildAgentSlideOverFields = (
         if (!agentApplications || agentApplications.length === 0) {
           return (
             <div className="text-sm text-ds-text-muted">
-              No applications found for this agent.
+              No applications on this Edgelet.
             </div>
           );
         }
@@ -938,8 +938,12 @@ export const buildAgentSlideOverFields = (
           app.microservices?.some((msvc: any) => msvc.iofogUuid === node.uuid),
         );
         const microservices =
-          AgentApplications?.flatMap((app: any) => app.microservices || [])
-            .filter((msvc: any) => msvc.iofogUuid === node.uuid) || [];
+          AgentApplications?.flatMap((app: any) =>
+            (app.microservices || []).map((msvc: any) => ({
+              ...msvc,
+              appName: app.name,
+            })),
+          ).filter((msvc: any) => msvc.iofogUuid === node.uuid) || [];
 
         if (!Array.isArray(microservices) || microservices.length === 0) {
           return (
@@ -952,9 +956,7 @@ export const buildAgentSlideOverFields = (
           key: `${ms.uuid}`,
           name: ms.name || "-",
           status: ms.status?.status || "-",
-          agent:
-            data.activeAgents?.find((a: any) => a.uuid === ms.iofogUuid)
-              ?.name ?? "-",
+          application: ms.appName || ms.application || "-",
           ports: Array.isArray(ms.ports)
             ? ms.ports.map((p: any, i: number) => (
                 <div key={i}>{`${p.internal}:${p.external}/${p.protocol}`}</div>
@@ -994,22 +996,22 @@ export const buildAgentSlideOverFields = (
                     color: textColor,
                   }}
                 >
-                  {row.status}
+                  {formatStatusLabel(row.status)}
                 </span>
               );
             },
           },
           {
-            key: "agent",
-            header: "Agent",
-            formatter: ({ row }: any) => (
-              <span className="text-ds-text">{row.agent}</span>
+            key: "application",
+            header: "Application",
+            render: (row: any) => (
+              <span className="text-ds-text">{row.application}</span>
             ),
           },
           {
             key: "ports",
             header: "Ports",
-            formatter: ({ row }: any) => (
+            render: (row: any) => (
               <span className="text-ds-text whitespace-pre-wrap break-words">
                 {row.ports}
               </span>
@@ -1042,7 +1044,7 @@ export const buildAgentSlideOverFields = (
         if (!agentApplications || agentApplications.length === 0) {
           return (
             <div className="text-sm text-ds-text-muted">
-              No applications found for this agent.
+              No applications on this Edgelet.
             </div>
           );
         }
@@ -1115,7 +1117,12 @@ export const buildAgentSlideOverFields = (
 
         const microservices =
           systemAgentApplications
-            ?.flatMap((app: any) => app.microservices || [])
+            ?.flatMap((app: any) =>
+              (app.microservices || []).map((msvc: any) => ({
+                ...msvc,
+                appName: app.name,
+              })),
+            )
             .filter((msvc: any) => msvc.iofogUuid === node.uuid) || [];
 
         if (!Array.isArray(microservices) || microservices.length === 0) {
@@ -1129,9 +1136,7 @@ export const buildAgentSlideOverFields = (
           key: `${ms.uuid}`,
           name: ms.name || "-",
           status: ms.status?.status || "-",
-          agent:
-            data.activeAgents?.find((a: any) => a.uuid === ms.iofogUuid)
-              ?.name ?? "-",
+          application: ms.appName || ms.application || "-",
           ports: Array.isArray(ms.ports)
             ? ms.ports.map((p: any, i: number) => (
                 <div key={i}>{`${p.internal}:${p.external}/${p.protocol}`}</div>
@@ -1171,22 +1176,22 @@ export const buildAgentSlideOverFields = (
                     color: textColor,
                   }}
                 >
-                  {row.status}
+                  {formatStatusLabel(row.status)}
                 </span>
               );
             },
           },
           {
-            key: "agent",
-            header: "Agent",
-            formatter: ({ row }: any) => (
-              <span className="text-ds-text">{row.agent}</span>
+            key: "application",
+            header: "Application",
+            render: (row: any) => (
+              <span className="text-ds-text">{row.application}</span>
             ),
           },
           {
             key: "ports",
             header: "Ports",
-            formatter: ({ row }: any) => (
+            render: (row: any) => (
               <span className="text-ds-text whitespace-pre-wrap break-words">
                 {row.ports}
               </span>

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { GitBranch, RefreshCw } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 
 import {
   useNetworkTopology,
@@ -8,6 +8,7 @@ import {
 import type { TopologyLayer } from "@/lib/networkTopology/types";
 
 import MeshGraphLayerTab from "./MeshGraphLayerTab";
+import PlatformIcon from "@/components/ui/PlatformIcon";
 
 const TABS: { id: TopologyLayer; label: string }[] = [
   { id: "router", label: "Router" },
@@ -16,10 +17,10 @@ const TABS: { id: TopologyLayer; label: string }[] = [
 
 function tabClass(active: boolean): string {
   return [
-    "rounded-lg px-4 py-2 text-sm font-medium transition-colors",
+    "rounded-ds-sm px-3 py-1.5 text-sm font-medium transition-colors",
     active
-      ? "bg-cyan-500/20 text-cyan-100 border border-cyan-400/40"
-      : "text-ds-text-muted hover:text-ds-text hover:bg-ds-surface/80 border border-transparent",
+      ? "bg-ds-surface text-ds-text shadow-sm ring-1 ring-ds-border"
+      : "text-ds-text-muted hover:text-ds-text",
   ].join(" ");
 }
 
@@ -38,15 +39,15 @@ export default function MeshGraphPage() {
   };
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-ds-text">
-      <div className="border-b border-ds-border/50 bg-ds-surface/50 px-4 py-4 backdrop-blur-sm sm:px-6">
+    <div className="flex h-full min-h-0 flex-col bg-ds-bg text-ds-text">
+      <div className="border-b border-ds-border bg-ds-surface px-4 py-4 sm:px-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-500 to-teal-600">
-              <GitBranch className="h-6 w-6 text-ds-text" strokeWidth={2} />
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-ds-md border border-ds-border bg-ds-surface-raised">
+              <PlatformIcon name={activeLayer === "router" ? "router" : "nats"} size={24} />
             </div>
             <div>
-              <h1 className="text-2xl font-bold">Mesh Graph</h1>
+              <h1 className="text-2xl font-semibold">Mesh Graph</h1>
               <p className="mt-1 text-sm text-ds-text-muted">
                 {snapshot.summaryLoading
                   ? "Loading summary…"
@@ -60,20 +61,33 @@ export default function MeshGraphPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            {TABS.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                className={tabClass(activeLayer === tab.id)}
-                onClick={() => setActiveLayer(tab.id)}
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
+              <span className="ds-label-sm" id="mesh-layer-label">
+                Layer
+              </span>
+              <div
+                role="tablist"
+                aria-labelledby="mesh-layer-label"
+                className="inline-flex gap-1 rounded-ds-md border border-ds-border bg-ds-bg-subtle p-1"
               >
-                {tab.label}
-              </button>
-            ))}
+                {TABS.map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeLayer === tab.id}
+                    className={tabClass(activeLayer === tab.id)}
+                    onClick={() => setActiveLayer(tab.id)}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+            </div>
             <button
               type="button"
-              className="ml-2 inline-flex items-center gap-2 rounded-lg border border-ds-border-strong px-3 py-2 text-sm text-ds-text hover:bg-ds-surface-raised"
+              className="ds-btn ds-btn--secondary ds-btn--sm inline-flex items-center gap-2"
               onClick={handleRefresh}
             >
               <RefreshCw size={14} />

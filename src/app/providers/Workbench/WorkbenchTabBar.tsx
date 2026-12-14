@@ -1,6 +1,8 @@
 import { X } from "lucide-react";
 
 import { useWorkbench } from "./useWorkbench";
+import PlatformIcon from "@/components/ui/PlatformIcon";
+import { routeIcon } from "@/config/routeIcons";
 
 export default function WorkbenchTabBar() {
   const { tabs, activeTabId, previewTabId, focusTab, closeTab } =
@@ -38,11 +40,19 @@ export default function WorkbenchTabBar() {
                 ].join(" ")}
                 onClick={() => focusTab(tab.id)}
               >
+                {routeIcon(tab.path) ? (
+                  <PlatformIcon name={routeIcon(tab.path)!} size={16} />
+                ) : null}
                 <span
                   className={[
                     "truncate",
                     isPreview ? "italic" : "font-medium",
                   ].join(" ")}
+                  title={
+                    isPreview
+                      ? "Preview tab: it closes first when the tab limit is reached."
+                      : undefined
+                  }
                 >
                   {tab.title}
                 </span>

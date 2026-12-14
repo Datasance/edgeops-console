@@ -77,7 +77,7 @@ export default function SidebarNavGroup({
           {icon ? (
             <span
               className={[
-                "shrink-0 [&>svg]:size-5",
+                "shrink-0 [&>svg]:size-5 [&>img]:size-6",
                 childActive ? "text-ds-accent" : "text-ds-text-subtle",
               ].join(" ")}
             >
@@ -126,7 +126,7 @@ export default function SidebarNavGroup({
         {icon ? (
           <span
             className={[
-              "shrink-0 [&>svg]:size-5",
+              "shrink-0 [&>svg]:size-5 [&>img]:size-6",
               childActive ? "text-ds-accent" : "text-ds-text-subtle",
             ].join(" ")}
           >

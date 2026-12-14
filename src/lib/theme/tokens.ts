@@ -57,3 +57,14 @@ export function terminalTheme() {
     brightWhite: "#b1bac4",
   };
 }
+
+/** Surface and text colours for chart labels and HTML tooltips, read from dds tokens. */
+export function chartUiColors() {
+  return {
+    text: readToken("--ds-text", "#F4F6F8"),
+    muted: readToken("--ds-text-muted", "#C3C7CC"),
+    border: readToken("--ds-border", "#22344A"),
+    surface: readToken("--ds-surface", "#0B1F33"),
+    raised: readToken("--ds-surface-raised", "#12293F"),
+  };
+}

@@ -389,7 +389,7 @@ export default function MeshGraphLayerTab({
       <div className="relative flex-1 min-h-0">
         {isLoading ? (
           <div className="flex h-full flex-col items-center justify-center gap-3 text-ds-text-muted">
-            <RefreshCw className="h-8 w-8 animate-spin text-cyan-400" />
+            <RefreshCw className="h-8 w-8 animate-spin text-ds-accent" />
             <div className="text-sm">Loading topology…</div>
             {progress ? (
               <div className="text-xs text-ds-text-subtle">
@@ -407,7 +407,7 @@ export default function MeshGraphLayerTab({
             <p className="text-sm text-ds-error">{layerData.error}</p>
             <button
               type="button"
-              className="rounded-lg bg-cyan-600 px-4 py-2 text-sm text-ds-text hover:bg-cyan-500"
+              className="ds-btn ds-btn--primary ds-btn--sm"
               onClick={() => void store.fetchLayer(layer)}
             >
               Retry

@@ -1,20 +1,13 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
 import {
-  Settings as MiscellaneousServicesIcon,
   LogOut as ExitToAppIcon,
   LayoutDashboard as DashboardIcon,
   ChevronLeft as ChevronLeftSharp,
   ChevronRight as ChevronRightSharp,
-  Network as Hub,
-  Database as StorageRounded,
-  Layers as LayersRounded,
   Calendar as EventIcon,
   SlidersHorizontal as TuneIcon,
-  ShieldCheck as AccessControlIcon,
-  Waypoints as MessageBusIcon,
   UserCircle as UserCircleIcon,
-  Users as UsersIcon,
   X as CloseIcon,
   Sun as SunIcon,
   Moon as MoonIcon,
@@ -44,6 +37,8 @@ import { useWorkbench } from "@/app/providers";
 import { buildResourceSearch } from "@/components/ui/ResourceLink";
 import SidebarNavButton from "./SidebarNavButton";
 import { useColorTheme } from "@/hooks/useColorTheme";
+import PlatformIcon from "@/components/ui/PlatformIcon";
+import { GROUP_ICONS } from "@/config/routeIcons";
 import SidebarNavGroup from "./SidebarNavGroup";
 import SidebarNavItem from "./SidebarNavItem";
 import {
@@ -70,15 +65,13 @@ type AppSidebarProps = {
   onClose?: () => void;
 };
 
-const SIDEBAR_GROUP_ICONS: Record<SidebarNavGroupDef["id"], React.ReactNode> = {
-  nodes: <StorageRounded size={20} strokeWidth={1.5} />,
-  workloads: <LayersRounded size={20} strokeWidth={1.5} />,
-  config: <MiscellaneousServicesIcon size={20} strokeWidth={1.5} />,
-  network: <Hub size={20} strokeWidth={1.5} />,
-  messagebus: <MessageBusIcon size={20} strokeWidth={1.5} />,
-  "access-control": <AccessControlIcon size={20} strokeWidth={1.5} />,
-  iam: <UsersIcon size={20} strokeWidth={1.5} />,
-};
+const SIDEBAR_GROUP_ICONS: Record<SidebarNavGroupDef["id"], React.ReactNode> =
+  Object.fromEntries(
+    Object.entries(GROUP_ICONS).map(([id, name]) => [
+      id,
+      <PlatformIcon key={id} name={name} size={24} />,
+    ]),
+  ) as Record<SidebarNavGroupDef["id"], React.ReactNode>;
 
 const SIDEBAR_STANDALONE_ICONS: Partial<Record<string, React.ReactNode>> = {
   "/dashboard": <DashboardIcon size={20} strokeWidth={1.5} />,
@@ -188,7 +181,7 @@ export default function AppSidebar({
           }}
         >
           <img
-            src={sidebarLogomark}
+            src={sidebarLogomark(colorTheme)}
             className="size-6 shrink-0"
             alt={LOGO_ALT_TEXT}
           />

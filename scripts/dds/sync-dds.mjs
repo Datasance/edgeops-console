@@ -36,6 +36,42 @@ export const FILES = {
   "logo/favicon/icon-512.png": "public/branding/datasance/icon-512.png",
 };
 
+// dds platform icons the console uses (src/components/ui/PlatformIcon.tsx),
+// both colourways at 16 px (tables) and 24 px (navigation, headers, tiles).
+export const PLATFORM_ICONS = [
+  "application",
+  "certificate",
+  "config-map",
+  "control-plane",
+  "controller",
+  "edgelet",
+  "edgelet-node",
+  "knowledge",
+  "knowledge-catalog",
+  "message-stream",
+  "microservice",
+  "model",
+  "model-catalog",
+  "nats",
+  "registry",
+  "role",
+  "router",
+  "secret",
+  "service",
+  "system-microservice",
+  "system-node",
+  "user",
+  "volume",
+];
+for (const name of PLATFORM_ICONS) {
+  for (const theme of ["dark", "light"]) {
+    for (const size of [16, 24]) {
+      FILES[`icons/platform/${theme}/${size}/${name}.svg`] =
+        `src/dds/icons/platform/${theme}/${size}/${name}.svg`;
+    }
+  }
+}
+
 const sha256 = (file) => createHash("sha256").update(readFileSync(file)).digest("hex");
 
 function main() {

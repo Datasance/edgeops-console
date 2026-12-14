@@ -1,5 +1,6 @@
 import { useData } from '@/app/providers'
-import { Cpu, Boxes, ServerCog, Activity, Server } from 'lucide-react'
+import { Activity } from 'lucide-react'
+import PlatformIcon from '@/components/ui/PlatformIcon'
 import AgentDashboard from './component/AgentDashboard'
 import ClusterControllersDashboard from './component/ClusterControllersDashboard'
 import MicroservicesDashboard from './component/MicroservicesDashboard'
@@ -34,22 +35,22 @@ const Dashboard = () => {
 
   const baseMetrics = [
     {
-      title: 'Compute nodes',
+      title: 'Edgelets',
       value: totalAgents,
       running: runningAgents,
-      icon: <Cpu size={20} strokeWidth={1.5} />
+      icon: <PlatformIcon name='edgelet-node' size={24} />
     },
     {
       title: 'Microservices',
       value: totalMicroservices,
       running: runningMicroservices,
-      icon: <Boxes size={20} strokeWidth={1.5} />
+      icon: <PlatformIcon name='microservice' size={24} />
     },
     {
       title: 'System microservices',
       value: totalSystemMicroservices,
       running: runningSystemMicroservices,
-      icon: <ServerCog size={20} strokeWidth={1.5} />
+      icon: <PlatformIcon name='system-microservice' size={24} />
     },
     {
       title: 'Overall health',
@@ -67,7 +68,7 @@ const Dashboard = () => {
         title: 'Cluster controllers',
         value: clusterControllers.length,
         running: activeClusterControllers,
-        icon: <Server size={20} strokeWidth={1.5} />
+        icon: <PlatformIcon name='controller' size={24} />
       }, ...baseMetrics]
     : baseMetrics
 
@@ -77,7 +78,7 @@ const Dashboard = () => {
         <div className='flex flex-wrap items-end justify-between gap-4 px-4 py-6 sm:px-6 lg:px-8'>
           <div>
             <h1 className='text-2xl font-semibold leading-8 text-ds-text'>Overview</h1>
-            <p className='mt-1 text-sm text-ds-text-muted'>Live view of compute nodes, microservices and platform health</p>
+            <p className='mt-1 text-sm text-ds-text-muted'>Live view of Edgelets, microservices and platform health</p>
           </div>
           <div className='text-right'>
             <div className='text-xs text-ds-text-muted'>Last updated</div>
@@ -92,7 +93,7 @@ const Dashboard = () => {
             <div key={metric.title} className='rounded-ds-lg border border-ds-border bg-ds-surface p-5'>
               <div className='flex items-start justify-between gap-3'>
                 <p className='text-sm font-medium leading-5 text-ds-text-muted'>{metric.title}</p>
-                <span className='flex size-9 shrink-0 items-center justify-center rounded-ds-md bg-ds-surface-raised text-ds-accent' aria-hidden='true'>
+                <span className='flex size-10 shrink-0 items-center justify-center rounded-ds-md border border-ds-border bg-ds-surface-raised text-ds-accent' aria-hidden='true'>
                   {metric.icon}
                 </span>
               </div>

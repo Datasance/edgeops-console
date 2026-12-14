@@ -5,6 +5,7 @@ import {
   getControllerDisplayStatus,
   type ClusterController,
 } from "@/lib/clusterControllerStatus";
+import PlatformIcon from "@/components/ui/PlatformIcon";
 
 interface ClusterControllersDashboardProps {
   controllers: ClusterController[];
@@ -13,7 +14,7 @@ interface ClusterControllersDashboardProps {
 const STATUS_STYLES = {
   active: {
     label: "Active",
-    className: "bg-emerald-500/20 text-ds-success border-emerald-500/30",
+    className: "bg-ds-success-bg text-ds-success border-ds-success/40",
   },
   standby: {
     label: "Standby",
@@ -46,15 +47,15 @@ const ClusterControllersDashboard: React.FC<ClusterControllersDashboardProps> = 
 
   if (controllers.length === 0) {
     return (
-      <div className="bg-ds-surface-raised backdrop-blur-sm border border-ds-border/50 rounded-2xl p-6 shadow-2xl w-full h-full flex flex-col">
+      <div className="rounded-ds-lg border border-ds-border bg-ds-surface p-6 w-full h-full flex flex-col">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-teal-600 rounded-lg flex items-center justify-center">
-              <Server className="w-6 h-6 text-ds-text" strokeWidth={2} />
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-ds-md border border-ds-border bg-ds-surface-raised">
+            <PlatformIcon name="controller" size={24} />
             </div>
-            <h1 className="text-2xl font-bold text-ds-text">
+            <h2 className="text-xl font-semibold text-ds-text">
               Cluster Controllers
-            </h1>
+            </h2>
           </div>
         </div>
         <div className="flex items-center justify-center h-48">
@@ -76,15 +77,15 @@ const ClusterControllersDashboard: React.FC<ClusterControllersDashboardProps> = 
   }
 
   return (
-    <div className="bg-ds-surface-raised backdrop-blur-sm border border-ds-border/50 rounded-2xl p-6 shadow-2xl w-full h-full flex flex-col hover:bg-ds-surface-raised transition-all duration-300">
+    <div className="rounded-ds-lg border border-ds-border bg-ds-surface p-6 w-full h-full flex flex-col">
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-teal-600 rounded-lg flex items-center justify-center">
-            <Server className="w-6 h-6 text-ds-text" strokeWidth={2} />
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-ds-md border border-ds-border bg-ds-surface-raised">
+            <PlatformIcon name="controller" size={24} />
           </div>
-          <h1 className="text-2xl font-bold text-ds-text">
+          <h2 className="text-xl font-semibold text-ds-text">
             Cluster Controllers
-          </h1>
+          </h2>
         </div>
         <div className="text-right">
           <div className="text-3xl font-bold text-ds-text">
