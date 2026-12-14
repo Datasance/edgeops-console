@@ -1,4 +1,3 @@
-import CssBaseline from "@mui/material/CssBaseline";
 import { HTML5Backend } from "react-dnd-html5-backend";
 import { DndProvider } from "react-dnd";
 import React, { useEffect, useRef } from "react";
@@ -16,7 +15,6 @@ import { NetworkTopologyProvider } from "@/app/providers/NetworkTopologyProvider
 import AppLayout from "@/components/layout/AppLayout";
 import "./App.scss";
 
-import ThemeContext from "./Theme/ThemeProvider";
 import "./styles/tailwind.css";
 import {
   capturePostLoginRedirect,
@@ -110,14 +108,10 @@ function AuthenticatedGate() {
 }
 
 function App() {
-  // The dds-based MUI theme also covers the sign-in pages.
   return (
-    <ThemeContext>
-      <CssBaseline />
-      <AuthProvider>
-        <AuthenticatedGate />
-      </AuthProvider>
-    </ThemeContext>
+    <AuthProvider>
+      <AuthenticatedGate />
+    </AuthProvider>
   );
 }
 

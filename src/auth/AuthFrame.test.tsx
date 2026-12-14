@@ -11,6 +11,8 @@ describe("AuthFrame", () => {
     );
     expect(screen.getByRole("img", { name: "Datasance" })).toBeInTheDocument();
     expect(screen.getByText("EdgeOps Console")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Sign in" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Sign in" }),
+    ).toBeInTheDocument();
   });
 });

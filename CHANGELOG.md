@@ -26,6 +26,7 @@ Releases before 1.1.0 are in the git tags and their commit history.
 - Datasance flavour: the Cairn symbol in the sidebar, the Datasance lockup on the sign-in pages, and new favicons and app icons from dds. The ioFog flavour keeps the ioFog marks.
 - The app shell moves to dds: sign-in, consent and password-change pages share one card layout; the sidebar uses dds colours, the Cairn symbol with the product name, 20 px icons and a clear selected state; the tab bar marks the active tab in teal; the Controller-unreachable and external-IAM banners use the dds error and warning colours. "Logout" is now "Sign out".
 - Shared components move to dds colours: dialogs, the details panel, tables, inputs, the YAML upload area, the terminal drawer and progress bars. The loading dialog is no longer a white box on the dark theme.
+- The sign-in, consent, two-factor and password-change pages use dds form controls (fields, password show/hide, buttons, alerts) instead of Material UI. Behaviour is unchanged.
 - Notifications (toasts) are dds cards with a coloured edge and icon per type, instead of solid-colour Material UI alerts. Errors and warnings are announced to screen readers.
 - Charts use the dds series colours and Geist; the YAML editor and the terminal use the dds code colours.
 - Maps load OpenStreetMap tiles from tile.openstreetmap.org. When tiles can't load, for example on an air-gapped network, the map says so and still shows node positions.
@@ -42,6 +43,7 @@ Releases before 1.1.0 are in the git tags and their commit history.
 ### Removed
 
 - Seven unused Material UI wrappers in `src/components/ui/` and the `react-json-view` dependency.
+- Material UI and Emotion. The console no longer depends on them.
 
 ## [1.1.4] - 2026-11-08
 
