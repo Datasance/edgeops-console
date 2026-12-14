@@ -1,5 +1,4 @@
 import React from "react";
-import { ServerCog } from "lucide-react";
 import ResponsiveApexChart from "@/components/ui/ResponsiveApexChart";
 import { StatusColor, StatusType } from "@/lib/constants/Enums/StatusColor";
 import {
@@ -9,6 +8,8 @@ import {
   formatMillicoreAxisLabel,
 } from "@/lib/formatting/resourceMetrics";
 import PlatformIcon from "@/components/ui/PlatformIcon";
+import DashboardStateCard from "./DashboardState";
+import { formatStatusLabel } from "@/lib/formatting/statusLabel";
 import { chartUiColors } from "@/lib/theme/tokens";
 import { useColorTheme } from "@/hooks/useColorTheme";
 
@@ -21,27 +22,24 @@ interface SystemMicroservicesDashboardProps {
     byUUID?: Record<string, { name?: string }>;
   };
   title: string;
+  /** True until the first load from the Controller has finished. */
+  loading?: boolean;
 }
 
 const SystemMicroservicesDashboard: React.FC<
   SystemMicroservicesDashboardProps
-> = ({ systemApplications, reducedAgents, title }) => {
+> = ({ systemApplications, reducedAgents, title, loading }) => {
   const [colorTheme] = useColorTheme();
   // Re-read dds tokens after a theme switch.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const ui = React.useMemo(() => chartUiColors(), [colorTheme]);
-  if (!systemApplications) {
+  if (!systemApplications || (loading && systemApplications.length === 0)) {
     return (
-      <div className="rounded-ds-lg border border-ds-border bg-ds-surface p-6 w-full h-full flex flex-col">
-        <div className="flex items-center justify-center h-64">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-ds-accent mx-auto mb-4"></div>
-            <p className="text-ds-text-muted text-lg">
-              Loading system microservices data...
-            </p>
-          </div>
-        </div>
-      </div>
+      <DashboardStateCard
+        icon="system-microservice"
+        kind="loading"
+        title="Loading system microservices…"
+      />
     );
   }
 
@@ -57,21 +55,12 @@ const SystemMicroservicesDashboard: React.FC<
 
   if (totalMicroservices === 0) {
     return (
-      <div className="rounded-ds-lg border border-ds-border bg-ds-surface p-6 w-full h-full flex flex-col">
-        <div className="flex items-center justify-center h-64">
-          <div className="text-center">
-            <div className="text-6xl mb-4 text-ds-text-muted">
-              <ServerCog className="w-16 h-16 mx-auto" strokeWidth={1.5} />
-            </div>
-            <p className="text-ds-text-muted text-lg mb-2">
-              No system microservices found
-            </p>
-            <p className="text-ds-text-subtle text-sm">
-              No system microservice data is currently available
-            </p>
-          </div>
-        </div>
-      </div>
+      <DashboardStateCard
+        icon="system-microservice"
+        kind="empty"
+        title="No system microservices found"
+        detail="No system microservice data is available yet."
+      />
     );
   }
 
@@ -98,7 +87,7 @@ const SystemMicroservicesDashboard: React.FC<
       fontFamily: "Inter, system-ui, sans-serif",
       toolbar: { show: false },
     },
-    labels: donutLabels,
+    labels: donutLabels.map(formatStatusLabel),
     colors: donutColors,
     dataLabels: {
       enabled: true,
@@ -180,7 +169,7 @@ const SystemMicroservicesDashboard: React.FC<
   );
 
   const bubbleSeries = uniqueStatuses.map((status) => ({
-    name: status,
+    name: formatStatusLabel(status),
     color:
       StatusColor[status as keyof typeof StatusColor] || StatusColor.UNKNOWN,
     data: allMicroservices
@@ -270,7 +259,7 @@ const SystemMicroservicesDashboard: React.FC<
             <div style="font-weight: 600; font-size: 16px; margin-bottom: 8px; color: ${ui.text};">${point.name}</div>
             <div style="margin-bottom: 4px;"><span style="color: ${ui.muted};">Application:</span> <span style="color: ${ui.text}; font-weight: 500;">${point.applicationName ?? "—"}</span></div>
             <div style="margin-bottom: 4px;"><span style="color: ${ui.muted};">Edge node:</span> <span style="color: ${ui.text}; font-weight: 500;">${point.edgeNodeName ?? "—"}</span></div>
-            <div style="margin-bottom: 4px;"><span style="color: ${ui.muted};">Status:</span> <span style="color: ${statusColor}; font-weight: 500;">${uniqueStatuses[seriesIndex]}</span></div>
+            <div style="margin-bottom: 4px;"><span style="color: ${ui.muted};">Status:</span> <span style="color: ${statusColor}; font-weight: 500;">${formatStatusLabel(uniqueStatuses[seriesIndex])}</span></div>
             <div style="margin-bottom: 4px;"><span style="color: ${ui.muted};">CPU:</span> <span style="color: ${ui.text}; font-weight: 500;">${formatMicroserviceCpuDisplay(point.cpuUsageUnits, point.cpus)}</span></div>
             <div><span style="color: ${ui.muted};">Memory:</span> <span style="color: ${ui.text}; font-weight: 500;">${point.y.toFixed(0)} MB</span></div>
           </div>
@@ -417,7 +406,7 @@ const SystemMicroservicesDashboard: React.FC<
                 {count}
               </div>
               <div className="text-xs sm:text-sm" style={{ color: color }}>
-                {status}
+                {formatStatusLabel(status)}
               </div>
             </div>
           );

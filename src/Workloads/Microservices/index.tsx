@@ -708,7 +708,7 @@ function MicroservicesList() {
               color: textColor,
             }}
           >
-            {row.isActivated ? "ACTIVE" : "INACTIVE"}
+            {row.isActivated ? "Active" : "Inactive"}
           </span>
         );
       },

@@ -422,6 +422,8 @@ const SlideOver = <T,>({
                       )}
                       <button
                         onClick={onClose}
+                        type="button"
+                        aria-label="Close"
                         className="rounded p-0.5 text-ds-text-muted hover:text-ds-accent hover:bg-ds-surface-raised focus-visible:outline-2 focus-visible:outline-ds-focus"
                       >
                         <XMarkIcon size={20} />

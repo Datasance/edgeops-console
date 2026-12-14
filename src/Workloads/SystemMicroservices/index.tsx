@@ -665,7 +665,7 @@ function SystemMicroserviceList() {
               color: textColor,
             }}
           >
-            {row.isActivated ? "ACTIVE" : "INACTIVE"}
+            {row.isActivated ? "Active" : "Inactive"}
           </span>
         );
       },

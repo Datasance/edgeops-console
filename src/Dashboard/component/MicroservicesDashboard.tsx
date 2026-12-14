@@ -1,5 +1,4 @@
 import React from "react";
-import { Boxes } from "lucide-react";
 import ResponsiveApexChart from "@/components/ui/ResponsiveApexChart";
 import { StatusColor, StatusType } from "@/lib/constants/Enums/StatusColor";
 import { MiBFactor, prettyBytes } from "../../lib/formatting";
@@ -10,6 +9,8 @@ import {
   formatMillicoreAxisLabel,
 } from "@/lib/formatting/resourceMetrics";
 import PlatformIcon from "@/components/ui/PlatformIcon";
+import DashboardStateCard from "./DashboardState";
+import { formatStatusLabel } from "@/lib/formatting/statusLabel";
 import { chartUiColors } from "@/lib/theme/tokens";
 import { useColorTheme } from "@/hooks/useColorTheme";
 
@@ -22,29 +23,27 @@ interface MicroservicesDashboardProps {
     byUUID?: Record<string, { name?: string }>;
   };
   title: string;
+  /** True until the first load from the Controller has finished. */
+  loading?: boolean;
 }
 
 const MicroservicesDashboard: React.FC<MicroservicesDashboardProps> = ({
   applications,
   reducedAgents,
   title,
+  loading,
 }) => {
   const [colorTheme] = useColorTheme();
   // Re-read dds tokens after a theme switch.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const ui = React.useMemo(() => chartUiColors(), [colorTheme]);
-  if (!applications) {
+  if (!applications || (loading && applications.length === 0)) {
     return (
-      <div className="rounded-ds-lg border border-ds-border bg-ds-surface p-6 w-full h-full flex flex-col">
-        <div className="flex items-center justify-center h-64">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-ds-accent mx-auto mb-4"></div>
-            <p className="text-ds-text-muted text-lg">
-              Loading microservices data...
-            </p>
-          </div>
-        </div>
-      </div>
+      <DashboardStateCard
+        icon="microservice"
+        kind="loading"
+        title="Loading microservices…"
+      />
     );
   }
 
@@ -60,19 +59,12 @@ const MicroservicesDashboard: React.FC<MicroservicesDashboardProps> = ({
 
   if (totalMicroservices === 0) {
     return (
-      <div className="rounded-ds-lg border border-ds-border bg-ds-surface p-6 w-full h-full flex flex-col">
-        <div className="flex items-center justify-center h-64">
-          <div className="text-center">
-            <div className="text-6xl mb-4 text-ds-text-muted">
-              <Boxes className="w-16 h-16 mx-auto" strokeWidth={1.5} />
-            </div>
-            <p className="text-ds-text-muted text-lg mb-2">No microservices found</p>
-            <p className="text-ds-text-subtle text-sm">
-              No microservice data is currently available
-            </p>
-          </div>
-        </div>
-      </div>
+      <DashboardStateCard
+        icon="microservice"
+        kind="empty"
+        title="No microservices found"
+        detail="No microservice data is available yet."
+      />
     );
   }
 
@@ -99,7 +91,7 @@ const MicroservicesDashboard: React.FC<MicroservicesDashboardProps> = ({
       fontFamily: "Inter, system-ui, sans-serif",
       toolbar: { show: false },
     },
-    labels: donutLabels,
+    labels: donutLabels.map(formatStatusLabel),
     colors: donutColors,
     dataLabels: {
       enabled: true,
@@ -183,7 +175,7 @@ const MicroservicesDashboard: React.FC<MicroservicesDashboardProps> = ({
   );
 
   const bubbleSeries = uniqueStatuses.map((status) => ({
-    name: status,
+    name: formatStatusLabel(status),
     color:
       StatusColor[status as keyof typeof StatusColor] || StatusColor.UNKNOWN,
     data: allMicroservices
@@ -277,7 +269,7 @@ const MicroservicesDashboard: React.FC<MicroservicesDashboardProps> = ({
             <div style="font-weight: 600; font-size: 16px; margin-bottom: 8px; color: ${ui.text};">${point.name}</div>
             <div style="margin-bottom: 4px;"><span style="color: ${ui.muted};">Application:</span> <span style="color: ${ui.text}; font-weight: 500;">${point.applicationName ?? "—"}</span></div>
             <div style="margin-bottom: 4px;"><span style="color: ${ui.muted};">Edge node:</span> <span style="color: ${ui.text}; font-weight: 500;">${point.edgeNodeName ?? "—"}</span></div>
-            <div style="margin-bottom: 4px;"><span style="color: ${ui.muted};">Status:</span> <span style="color: ${statusColor}; font-weight: 500;">${uniqueStatuses[seriesIndex]}</span></div>
+            <div style="margin-bottom: 4px;"><span style="color: ${ui.muted};">Status:</span> <span style="color: ${statusColor}; font-weight: 500;">${formatStatusLabel(uniqueStatuses[seriesIndex])}</span></div>
             <div style="margin-bottom: 4px;"><span style="color: ${ui.muted};">CPU:</span> <span style="color: ${ui.text}; font-weight: 500;">${formatMicroserviceCpuDisplay(point.cpuUsageUnits, point.cpus)}</span></div>
             <div><span style="color: ${ui.muted};">Memory:</span> <span style="color: ${ui.text}; font-weight: 500;">${memoryPretty}</span></div>
           </div>
@@ -424,7 +416,7 @@ const MicroservicesDashboard: React.FC<MicroservicesDashboardProps> = ({
                 {count}
               </div>
               <div className="text-xs sm:text-sm" style={{ color: color }}>
-                {status}
+                {formatStatusLabel(status)}
               </div>
             </div>
           );

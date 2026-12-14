@@ -315,7 +315,7 @@ function SystemApplicationList() {
               color: textColor,
             }}
           >
-            {row.isActivated ? "ACTIVE" : "INACTIVE"}
+            {row.isActivated ? "Active" : "Inactive"}
           </span>
         );
       },
@@ -354,7 +354,7 @@ function SystemApplicationList() {
               color: textColor,
             }}
           >
-            {row.isActivated ? "ACTIVE" : "INACTIVE"}
+            {row.isActivated ? "Active" : "Inactive"}
           </span>
         );
       },
@@ -611,10 +611,10 @@ function SystemApplicationList() {
         open={showStartStopConfirmModal}
         onCancel={() => setShowStartStopConfirmModal(false)}
         onConfirm={handleStartStop}
-        title={`${!selectedApplication?.isActivated ? "ACTIVE" : "INACTIVE"} ${selectedApplication?.name}`}
+        title={`${!selectedApplication?.isActivated ? "Activate" : "Deactivate"} ${selectedApplication?.name}`}
         message={`This action will ${!selectedApplication?.isActivated ? "start" : "stop"} the application. This is not reversible.`}
         cancelLabel={"Cancel"}
-        confirmLabel={`${!selectedApplication?.isActivated ? "ACTIVE" : "INACTIVE"}`}
+        confirmLabel={!selectedApplication?.isActivated ? "Activate" : "Deactivate"}
       />
     </div>
   );
