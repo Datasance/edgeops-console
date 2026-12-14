@@ -75,7 +75,7 @@ export default function CustomDataTable<T>({
           value={filterText}
           onChange={(e) => setFilterText(e.target.value)}
           placeholder="Search"
-          className="px-3 py-2 border border-gray-600 bg-gray-800 text-gray-200 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="px-3 py-2 border border-ds-border-strong bg-ds-surface text-ds-text rounded focus:outline-none focus:ring-2 focus:ring-ds-focus"
         />
         {uploadDropzone ? (
           <YamlUploadDropzone onUpload={uploadFunction}></YamlUploadDropzone>
@@ -83,8 +83,8 @@ export default function CustomDataTable<T>({
       </div>
 
       <div className="overflow-x-auto min-w-0">
-        <table className="w-full min-w-max text-sm text-gray-300 table-auto">
-          <thead className="bg-gray-700 text-xs uppercase">
+        <table className="w-full min-w-max text-sm text-ds-text-muted table-auto">
+          <thead className="bg-ds-surface-raised text-xs uppercase">
             <tr>
               {columns.map((col, index) => (
                 <th
@@ -108,7 +108,7 @@ export default function CustomDataTable<T>({
 
                 return (
                   <React.Fragment key={String(rowKey)}>
-                    <tr className="border-b border-gray-700 hover:bg-gray-700/50 relative">
+                    <tr className="border-b border-ds-border hover:bg-ds-surface-raised/50 relative">
                       {columns.map((col, index) => {
                         if (col.type === "action") {
                           return (
@@ -119,13 +119,13 @@ export default function CustomDataTable<T>({
                               <div className="flex items-center space-x-2">
                                 <div className="relative">
                                   <span
-                                    className="cursor-pointer text-gray-300"
+                                    className="cursor-pointer text-ds-text-muted"
                                     onClick={() => toggleMenu(rowKey)}
                                   >
                                     <MoreVertIcon fontSize="medium" />
                                   </span>
                                   {isMenuOpen && col.render && (
-                                    <div className="absolute right-0 z-50 mt-2 w-40 bg-gray-800 border border-gray-700 rounded shadow-lg">
+                                    <div className="absolute right-0 z-50 mt-2 w-40 bg-ds-surface border border-ds-border rounded shadow-lg">
                                       {col.render(row)}
                                     </div>
                                   )}
@@ -153,11 +153,11 @@ export default function CustomDataTable<T>({
                           onClick={() => toggleRow(rowKey)}
                         >
                           {isExpanded ? (
-                            <span className="text-gray-300">
+                            <span className="text-ds-text-muted">
                               <KeyboardArrowUpOutlined fontSize="medium" />
                             </span>
                           ) : (
-                            <span className="text-gray-300">
+                            <span className="text-ds-text-muted">
                               <KeyboardArrowDown fontSize="medium" />
                             </span>
                           )}
@@ -169,7 +169,7 @@ export default function CustomDataTable<T>({
                       <tr>
                         <td
                           colSpan={columns.length + 1}
-                          className="bg-gray-700 p-4"
+                          className="bg-ds-surface-raised p-4"
                         >
                           {expandableRowRender(row)}
                         </td>
@@ -182,7 +182,7 @@ export default function CustomDataTable<T>({
               <tr>
                 <td
                   colSpan={columns.length + (expandableRowRender ? 1 : 0)}
-                  className="text-center py-6 text-white-400 text-2xl"
+                  className="text-center py-6 text-ds-text-subtle text-2xl"
                 >
                   No records found
                 </td>

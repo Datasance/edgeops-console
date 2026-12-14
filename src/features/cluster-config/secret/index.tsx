@@ -6,7 +6,7 @@ import SlideOver from "@/components/ui/SlideOver";
 import CryptoTextBox from "@/components/ui/CustomCryptoTextBox";
 import { useLocation } from "react-router-dom";
 import "ace-builds/src-noconflict/ace";
-import "ace-builds/src-noconflict/theme-tomorrow";
+import "ace-builds/src-noconflict/theme-tomorrow_night";
 import "ace-builds/src-noconflict/mode-yaml";
 import yaml from "js-yaml";
 import CustomLoadingModal from "@/components/ui/CustomLoadingModal";

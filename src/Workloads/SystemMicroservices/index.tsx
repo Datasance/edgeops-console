@@ -18,7 +18,7 @@ import { Trash2 as DeleteOutlineIcon } from "lucide-react";
 import UnsavedChangesModal from "@/components/ui/UnsavedChangesModal";
 import AceEditor from "react-ace";
 import "ace-builds/src-noconflict/ace";
-import "ace-builds/src-noconflict/theme-tomorrow";
+import "ace-builds/src-noconflict/theme-tomorrow_night";
 import "ace-builds/src-noconflict/mode-yaml";
 import { parseMicroservice } from "@/lib/yaml/ApplicationParser";
 import {
@@ -1250,7 +1250,7 @@ function SystemMicroserviceList() {
 
             <AceEditor
               mode="yaml"
-              theme="tomorrow"
+              theme="tomorrow_night"
               name={`editor-service`}
               value={editorContent}
               onChange={(value: string) => {

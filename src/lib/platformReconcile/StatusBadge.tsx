@@ -62,7 +62,7 @@ export const ProvisioningStatusBadge: React.FC<{
       />
       {status === "ready" && showHubTooltip && (
         <span title={HUB_READY_TOOLTIP} aria-label={HUB_READY_TOOLTIP}>
-          <Info size={14} className="text-gray-400 shrink-0" />
+          <Info size={14} className="text-ds-text-muted shrink-0" />
         </span>
       )}
     </span>

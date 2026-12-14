@@ -108,3 +108,38 @@
     scrollbar-width: thin;
   }
 }
+
+/* YAML editor (Ace, tomorrow_night) on the dds code surface */
+.ace-tomorrow-night {
+  background-color: var(--ds-code-bg) !important;
+  color: var(--ds-code-text) !important;
+}
+.ace-tomorrow-night .ace_gutter {
+  background-color: var(--ds-surface) !important;
+  color: var(--ds-text-subtle) !important;
+}
+.ace-tomorrow-night .ace_marker-layer .ace_active-line,
+.ace-tomorrow-night .ace_gutter-active-line {
+  background-color: var(--ds-surface-raised) !important;
+}
+.ace-tomorrow-night .ace_cursor {
+  color: var(--ds-accent) !important;
+}
+.ace_editor {
+  font-family: var(--font-mono) !important;
+}
+
+/* Leaflet controls on dds surfaces */
+.leaflet-container {
+  background: var(--ds-bg-subtle);
+  font-family: var(--font-sans);
+}
+.leaflet-bar a,
+.leaflet-control-attribution {
+  background-color: var(--ds-surface) !important;
+  color: var(--ds-text-muted) !important;
+  border-color: var(--ds-border) !important;
+}
+.leaflet-control-attribution a {
+  color: var(--ds-link) !important;
+}

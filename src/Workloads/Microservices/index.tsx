@@ -15,7 +15,7 @@ import { useController } from "@/app/providers";
 import { useFeedback } from "@/app/providers";
 import AceEditor from "react-ace";
 import "ace-builds/src-noconflict/ace";
-import "ace-builds/src-noconflict/theme-tomorrow";
+import "ace-builds/src-noconflict/theme-tomorrow_night";
 import "ace-builds/src-noconflict/mode-yaml";
 import { dumpMicroserviceYAML } from "@/lib/yaml/microserviceYAML";
 import { Trash2 as DeleteOutlineIcon } from "lucide-react";
@@ -1335,7 +1335,7 @@ function MicroservicesList() {
 
             <AceEditor
               mode="yaml"
-              theme="tomorrow"
+              theme="tomorrow_night"
               name={`editor-service`}
               value={editorContent}
               onChange={function editorChanged(value: string) {

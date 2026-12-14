@@ -13,7 +13,7 @@ import UnsavedChangesModal from "@/components/ui/UnsavedChangesModal";
 import CustomActionModal from "@/components/ui/CustomActionModal";
 import AceEditor from "react-ace";
 import "ace-builds/src-noconflict/ace";
-import "ace-builds/src-noconflict/theme-tomorrow";
+import "ace-builds/src-noconflict/theme-tomorrow_night";
 import "ace-builds/src-noconflict/mode-yaml";
 import CustomLoadingModal from "@/components/ui/CustomLoadingModal";
 import SlideOver from "@/components/ui/SlideOver";
@@ -550,7 +550,7 @@ function AppTemplates() {
               <div className="w-full h-[70vh] min-h-[400px]">
                 <AceEditor
                   mode="yaml"
-                  theme="tomorrow"
+                  theme="tomorrow_night"
                   value={
                     selectedApplicationTemplate
                       ? yaml.dump(selectedApplicationTemplate)
