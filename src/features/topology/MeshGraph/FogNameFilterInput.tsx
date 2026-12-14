@@ -71,7 +71,7 @@ export default function FogNameFilterInput({
   };
 
   return (
-    <div className="flex min-w-[240px] max-w-lg flex-1 flex-wrap items-center gap-1.5 rounded-lg border border-gray-600 bg-gray-800 px-2 py-1.5 focus-within:border-cyan-500">
+    <div className="flex min-w-[240px] max-w-lg flex-1 flex-wrap items-center gap-1.5 rounded-lg border border-ds-border-strong bg-ds-surface px-2 py-1.5 focus-within:border-cyan-500">
       {fogNames.map((name) => (
         <span
           key={name}
@@ -81,7 +81,7 @@ export default function FogNameFilterInput({
           <button
             type="button"
             aria-label={`Remove ${name} filter`}
-            className="rounded-full p-0.5 text-cyan-200/80 hover:bg-cyan-500/20 hover:text-white"
+            className="rounded-full p-0.5 text-cyan-200/80 hover:bg-cyan-500/20 hover:text-ds-text"
             onClick={() => removeFogName(name)}
           >
             <X size={12} />
@@ -95,9 +95,9 @@ export default function FogNameFilterInput({
         onKeyDown={handleKeyDown}
         onBlur={handleBlur}
         placeholder={
-          fogNames.length === 0 ? "Type fog name, press Space or Enter…" : ""
+          fogNames.length === 0 ? "Type an Edgelet name, then press Space or Enter" : ""
         }
-        className="min-w-[140px] flex-1 border-0 bg-transparent px-1 py-0.5 text-sm text-white placeholder:text-gray-500 focus:outline-none"
+        className="min-w-[140px] flex-1 border-0 bg-transparent px-1 py-0.5 text-sm text-ds-text placeholder:text-ds-text-subtle focus:outline-none"
       />
     </div>
   );

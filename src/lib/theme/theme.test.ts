@@ -5,6 +5,7 @@ import {
   getStoredTheme,
   initTheme,
   setTheme,
+  subscribeTheme,
 } from "./index";
 
 describe("colour theme", () => {
@@ -39,5 +40,18 @@ describe("colour theme", () => {
       },
     };
     expect(getStoredTheme(broken)).toBe("dark");
+  });
+
+  it("tells subscribers when the theme changes", () => {
+    let calls = 0;
+    const unsubscribe = subscribeTheme(() => {
+      calls += 1;
+    });
+    setTheme("light");
+    setTheme("light");
+    setTheme("dark");
+    unsubscribe();
+    setTheme("light");
+    expect(calls).toBe(2);
   });
 });

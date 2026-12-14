@@ -35,9 +35,9 @@ function TopologySpokeGroupNodeComponent({ data }: NodeProps) {
         className="!bg-emerald-400 !w-2 !h-2 !border-0"
       />
       <div className="flex items-start gap-2">
-        <Users size={18} className="mt-0.5 shrink-0 text-emerald-300" />
+        <Users size={18} className="mt-0.5 shrink-0 text-ds-success" />
         <div className="min-w-0 flex-1">
-          <div className="truncate text-xs font-semibold text-white">
+          <div className="truncate text-xs font-semibold text-ds-text">
             {group.label}
           </div>
           <div className="mt-1 text-[10px] text-emerald-200/80">

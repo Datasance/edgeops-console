@@ -16,6 +16,8 @@ import {
   UserCircle as UserCircleIcon,
   Users as UsersIcon,
   X as CloseIcon,
+  Sun as SunIcon,
+  Moon as MoonIcon,
 } from "lucide-react";
 
 import { getApiV3BaseUrl } from "@/auth/api";
@@ -41,6 +43,7 @@ import {
 import { useWorkbench } from "@/app/providers";
 import { buildResourceSearch } from "@/components/ui/ResourceLink";
 import SidebarNavButton from "./SidebarNavButton";
+import { useColorTheme } from "@/hooks/useColorTheme";
 import SidebarNavGroup from "./SidebarNavGroup";
 import SidebarNavItem from "./SidebarNavItem";
 import {
@@ -128,6 +131,8 @@ export default function AppSidebar({
   const isDrawer = variant === "drawer";
   const { openTab, getActiveTab } = useWorkbench();
   const activePath = getActiveTab()?.path ?? null;
+  const [colorTheme, setColorTheme] = useColorTheme();
+  const nextTheme = colorTheme === "dark" ? "light" : "dark";
 
   const handleNavigate = (path: string, options?: { pinned?: boolean }) => {
     openTab({
@@ -272,6 +277,20 @@ export default function AppSidebar({
               {getRouteTitle(path)}
             </SidebarNavItem>
           ))}
+
+          <SidebarNavButton
+            icon={
+              nextTheme === "light" ? (
+                <SunIcon size={20} strokeWidth={1.5} />
+              ) : (
+                <MoonIcon size={20} strokeWidth={1.5} />
+              )
+            }
+            collapsed={collapsed}
+            onClick={() => setColorTheme(nextTheme)}
+          >
+            {nextTheme === "light" ? "Light theme" : "Dark theme"}
+          </SidebarNavButton>
 
           <SidebarNavButton
             icon={<ExitToAppIcon size={20} strokeWidth={1.5} />}

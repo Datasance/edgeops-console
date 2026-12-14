@@ -21,8 +21,26 @@ export function getStoredTheme(storage: Pick<Storage, "getItem"> | undefined = g
   }
 }
 
+/** Fired on window after the theme changes, so charts and the terminal can re-read tokens. */
+export const THEME_CHANGE_EVENT = "edgeops-console:themechange";
+
 export function applyTheme(theme: ColorTheme, root: HTMLElement = document.documentElement): void {
+  if (root.dataset.theme === theme) return;
   root.dataset.theme = theme;
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(THEME_CHANGE_EVENT, { detail: theme }));
+  }
+}
+
+/** The theme on <html data-theme> right now. */
+export function getActiveTheme(root: HTMLElement | undefined = globalThis.document?.documentElement): ColorTheme {
+  const value = root?.dataset.theme;
+  return isColorTheme(value) ? value : DEFAULT_THEME;
+}
+
+export function subscribeTheme(onChange: () => void): () => void {
+  window.addEventListener(THEME_CHANGE_EVENT, onChange);
+  return () => window.removeEventListener(THEME_CHANGE_EVENT, onChange);
 }
 
 export function setTheme(

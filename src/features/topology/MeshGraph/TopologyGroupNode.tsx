@@ -35,7 +35,7 @@ function TopologyGroupNodeComponent({ data }: NodeProps) {
       <div className="flex items-center gap-2">
         <Layers size={16} className="shrink-0 text-violet-300" />
         <div className="min-w-0">
-          <div className="truncate text-xs font-semibold text-white">
+          <div className="truncate text-xs font-semibold text-ds-text">
             {group.label}
           </div>
           <div className="mt-0.5 text-[10px] uppercase tracking-wide text-violet-200/80">

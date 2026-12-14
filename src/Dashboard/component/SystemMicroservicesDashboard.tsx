@@ -25,11 +25,11 @@ const SystemMicroservicesDashboard: React.FC<
 > = ({ systemApplications, reducedAgents, title }) => {
   if (!systemApplications) {
     return (
-      <div className="bg-white/5 backdrop-blur-sm border border-gray-700/50 rounded-2xl p-6 shadow-2xl w-full h-full flex flex-col">
+      <div className="bg-ds-surface-raised backdrop-blur-sm border border-ds-border/50 rounded-2xl p-6 shadow-2xl w-full h-full flex flex-col">
         <div className="flex items-center justify-center h-64">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-500 mx-auto mb-4"></div>
-            <p className="text-gray-400 text-lg">
+            <p className="text-ds-text-muted text-lg">
               Loading system microservices data...
             </p>
           </div>
@@ -50,16 +50,16 @@ const SystemMicroservicesDashboard: React.FC<
 
   if (totalMicroservices === 0) {
     return (
-      <div className="bg-white/5 backdrop-blur-sm border border-gray-700/50 rounded-2xl p-6 shadow-2xl w-full h-full flex flex-col">
+      <div className="bg-ds-surface-raised backdrop-blur-sm border border-ds-border/50 rounded-2xl p-6 shadow-2xl w-full h-full flex flex-col">
         <div className="flex items-center justify-center h-64">
           <div className="text-center">
-            <div className="text-6xl mb-4 text-gray-400">
+            <div className="text-6xl mb-4 text-ds-text-muted">
               <ServerCog className="w-16 h-16 mx-auto" strokeWidth={1.5} />
             </div>
-            <p className="text-gray-400 text-lg mb-2">
+            <p className="text-ds-text-muted text-lg mb-2">
               No system microservices found
             </p>
-            <p className="text-gray-500 text-sm">
+            <p className="text-ds-text-subtle text-sm">
               No system microservice data is currently available
             </p>
           </div>
@@ -361,27 +361,27 @@ const SystemMicroservicesDashboard: React.FC<
   };
 
   return (
-    <div className="bg-white/5 backdrop-blur-sm border border-gray-700/50 rounded-2xl p-6 shadow-2xl w-full h-full flex flex-col hover:bg-white/10 transition-all duration-300">
+    <div className="bg-ds-surface-raised backdrop-blur-sm border border-ds-border/50 rounded-2xl p-6 shadow-2xl w-full h-full flex flex-col hover:bg-ds-surface-raised transition-all duration-300">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center space-x-3">
           <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg flex items-center justify-center">
-            <ServerCog className="w-6 h-6 text-white" strokeWidth={2} />
+            <ServerCog className="w-6 h-6 text-ds-text" strokeWidth={2} />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-white">
+            <h1 className="text-2xl font-bold text-ds-text">
               {`${title}${totalMicroservices !== 1 ? "s" : ""}`}
             </h1>
-            <p className="text-gray-400 text-sm">
+            <p className="text-ds-text-muted text-sm">
               System infrastructure microservices
             </p>
           </div>
         </div>
         <div className="text-right">
-          <div className="text-3xl font-bold text-white">
+          <div className="text-3xl font-bold text-ds-text">
             {totalMicroservices}
           </div>
-          <div className="text-sm text-gray-400">System Microservices</div>
+          <div className="text-sm text-ds-text-muted">System Microservices</div>
         </div>
       </div>
 
@@ -420,12 +420,12 @@ const SystemMicroservicesDashboard: React.FC<
       <div className="grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-2 3xl:grid-cols-2 gap-6 sm:gap-8 xl:gap-10 2xl:gap-12 w-full flex-1">
         <div className="w-full">
           <div className="flex items-center justify-between mb-3 sm:mb-4">
-            <h2 className="text-white text-base sm:text-lg xl:text-xl 2xl:text-2xl font-semibold">
+            <h2 className="text-ds-text text-base sm:text-lg xl:text-xl 2xl:text-2xl font-semibold">
               System Microservices Status Distribution
             </h2>
-            <div className="text-xs sm:text-sm text-gray-400">Real-time</div>
+            <div className="text-xs sm:text-sm text-ds-text-muted">Real-time</div>
           </div>
-          <div className="bg-gray-800/50 rounded-xl p-3 sm:p-4 border border-gray-700/50">
+          <div className="bg-ds-surface/50 rounded-xl p-3 sm:p-4 border border-ds-border/50">
             <ResponsiveApexChart
               options={donutChartOptions}
               series={donutChartSeries}
@@ -442,14 +442,14 @@ const SystemMicroservicesDashboard: React.FC<
         </div>
         <div className="w-full">
           <div className="flex items-center justify-between mb-3 sm:mb-4">
-            <h2 className="text-white text-base sm:text-lg xl:text-xl 2xl:text-2xl font-semibold">
+            <h2 className="text-ds-text text-base sm:text-lg xl:text-xl 2xl:text-2xl font-semibold">
               Resource Utilization
             </h2>
-            <div className="text-xs sm:text-sm text-gray-400 text-right max-w-xs">
+            <div className="text-xs sm:text-sm text-ds-text-muted text-right max-w-xs">
               CPU vs Memory · {RESOURCE_CHART_CPU_NOTE}
             </div>
           </div>
-          <div className="bg-gray-800/50 rounded-xl p-3 sm:p-4 border border-gray-700/50">
+          <div className="bg-ds-surface/50 rounded-xl p-3 sm:p-4 border border-ds-border/50">
             <ResponsiveApexChart
               options={bubbleChartOptions}
               series={bubbleSeries}

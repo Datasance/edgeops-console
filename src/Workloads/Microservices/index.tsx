@@ -57,6 +57,7 @@ import {
   canDeleteVolumeMapping,
   toVolumeMappingRow,
 } from "./volumeMappingRows";
+import { formatStatusLabel } from "@/lib/formatting/statusLabel";
 
 function MicroservicesList() {
   const { data, refreshData } = useData();
@@ -342,7 +343,7 @@ function MicroservicesList() {
         {execSessionIdArray.map((execSessionId: string, index: number) => (
           <span
             key={index}
-            className="inline-block bg-blue-600 text-white text-xs px-2 py-1 rounded"
+            className="inline-block bg-ds-brand text-ds-text-on-brand text-xs px-2 py-1 rounded"
           >
             {execSessionId}
           </span>
@@ -602,7 +603,7 @@ function MicroservicesList() {
       header: "Microservice Name",
       render: (row: any) => (
         <div
-          className="cursor-pointer text-blue-400 hover:underline"
+          className="cursor-pointer text-ds-link hover:underline"
           onClick={() => handleRowClick(row)}
         >
           {row.name}
@@ -611,7 +612,7 @@ function MicroservicesList() {
     },
     {
       key: "agentName",
-      header: "Agent Name",
+      header: "Edgelet",
     },
     {
       key: "application",
@@ -636,8 +637,8 @@ function MicroservicesList() {
 
         if (status === "PULLING") {
           return (
-            <span className="text-yellow-500 font-semibold">
-              {`${status}${typeof percentage === "number" ? ` (${percentage?.toFixed(2)}%)` : ""}`}
+            <span className="text-ds-warning font-semibold">
+              {`${formatStatusLabel(status)}${typeof percentage === "number" ? ` (${percentage?.toFixed(2)}%)` : ""}`}
             </span>
           );
         }
@@ -652,7 +653,7 @@ function MicroservicesList() {
               color: textColor,
             }}
           >
-            {status}
+            {formatStatusLabel(status)}
           </span>
         );
       },
@@ -693,10 +694,10 @@ function MicroservicesList() {
       render: (row: any) => row.status.ipAddress || "N/A",
     },
     {
-      label: "Agent",
+      label: "Edgelet",
       render: (row: any) => {
         const agent = data.reducedAgents.byUUID[row.iofogUuid];
-        if (!agent) return <span className="text-gray-400">N/A</span>;
+        if (!agent) return <span className="text-ds-text-muted">N/A</span>;
         return (
           <ResourceLink path="/nodes/list" query={{ agentId: row.iofogUuid }}>
             {agent.name}
@@ -707,7 +708,7 @@ function MicroservicesList() {
     {
       label: "Application",
       render: (row: any) => {
-        if (!row?.name) return <span className="text-gray-400">No name</span>;
+        if (!row?.name) return <span className="text-ds-text-muted">No name</span>;
         return (
           <ResourceLink
             path="/Workloads/ApplicationList"
@@ -779,20 +780,20 @@ function MicroservicesList() {
           (natsRuleId !== undefined && natsRuleId !== null);
 
         if (!hasNatsConfig) {
-          return <div className="text-sm text-gray-400">No NATS config.</div>;
+          return <div className="text-sm text-ds-text-muted">No NATS config.</div>;
         }
 
         return (
-          <div className="rounded-md border border-gray-700 bg-gray-800/40 p-3">
+          <div className="rounded-md border border-ds-border bg-ds-surface/40 p-3">
             <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="text-xs text-gray-400">Access</span>
+              <span className="text-xs text-ds-text-muted">Access</span>
               <span
                 className={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${
                   natsAccess === true
-                    ? "bg-emerald-600/30 text-emerald-300"
+                    ? "bg-ds-success/30 text-ds-success"
                     : natsAccess === false
-                      ? "bg-red-600/30 text-red-300"
-                      : "bg-gray-600/40 text-gray-300"
+                      ? "bg-ds-error/30 text-ds-error"
+                      : "bg-ds-border-strong/40 text-ds-text-muted"
                 }`}
               >
                 {natsAccess === undefined
@@ -803,7 +804,7 @@ function MicroservicesList() {
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs text-gray-400">Rule</span>
+              <span className="text-xs text-ds-text-muted">Rule</span>
               <span className="text-sm font-medium break-all">
                 {natsRule ? (
                   <ResourceLink
@@ -847,7 +848,7 @@ function MicroservicesList() {
     {
       label: "Registry",
       render: (row: any) => {
-        if (!row?.registryId) return <span className="text-gray-400">N/A</span>;
+        if (!row?.registryId) return <span className="text-ds-text-muted">N/A</span>;
         return (
           <ResourceLink
             path="/config/Registries"
@@ -862,7 +863,7 @@ function MicroservicesList() {
       label: "Catalog Item Id",
       render: (row: any) => {
         if (!row?.catalogItemId)
-          return <span className="text-gray-400">N/A</span>;
+          return <span className="text-ds-text-muted">N/A</span>;
         return (
           <ResourceLink
             path="/config/CatalogMicroservices"
@@ -892,7 +893,7 @@ function MicroservicesList() {
               color: textColor,
             }}
           >
-            {row.status?.status}
+            {formatStatusLabel(row.status?.status)}
           </span>
         );
       },
@@ -901,7 +902,7 @@ function MicroservicesList() {
       label: "Health Check Status",
       render: (row: any) => {
         return row.status?.healthStatus ? (
-          <span className="text-white whitespace-pre-wrap break-words">
+          <span className="text-ds-text whitespace-pre-wrap break-words">
             {row.status?.healthStatus}
           </span>
         ) : (
@@ -980,7 +981,7 @@ function MicroservicesList() {
 
         if (!Array.isArray(ports) || ports.length === 0) {
           return (
-            <div className="text-sm text-gray-400">
+            <div className="text-sm text-ds-text-muted">
               No ports found for this microservice.
             </div>
           );
@@ -999,21 +1000,21 @@ function MicroservicesList() {
             key: "internal",
             header: "Internal",
             formatter: ({ row }: any) => (
-              <span className="text-white">{row.internal}</span>
+              <span className="text-ds-text">{row.internal}</span>
             ),
           },
           {
             key: "external",
             header: "External",
             formatter: ({ row }: any) => (
-              <span className="text-white">{row.external}</span>
+              <span className="text-ds-text">{row.external}</span>
             ),
           },
           {
             key: "protocol",
             header: "Protocol",
             formatter: ({ row }: any) => (
-              <span className="uppercase text-white">{row.protocol}</span>
+              <span className="uppercase text-ds-text">{row.protocol}</span>
             ),
           },
           {
@@ -1025,12 +1026,12 @@ function MicroservicesList() {
                   href={row.publicLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-400 underline"
+                  className="text-ds-link underline"
                 >
                   {row.publicLink}
                 </a>
               ) : (
-                <span className="text-gray-400">-</span>
+                <span className="text-ds-text-muted">-</span>
               ),
           },
           {
@@ -1040,7 +1041,7 @@ function MicroservicesList() {
               return (
                 <button
                   onClick={() => setSelectedPort(row)}
-                  className="hover:text-red-600 hover:bg-white rounded"
+                  className="hover:text-ds-error hover:bg-ds-surface-raised rounded"
                 >
                   <DeleteOutlineIcon fontSize="small" />
                 </button>
@@ -1114,7 +1115,7 @@ function MicroservicesList() {
 
         if (!Array.isArray(volumes) || volumes.length === 0) {
           return (
-            <div className="text-sm text-gray-400">
+            <div className="text-sm text-ds-text-muted">
               No Volumes found for this microservice.
             </div>
           );
@@ -1127,35 +1128,35 @@ function MicroservicesList() {
             key: "host",
             header: "Host",
             formatter: ({ row }: any) => (
-              <span className="text-white">{row.host}</span>
+              <span className="text-ds-text">{row.host}</span>
             ),
           },
           {
             key: "container",
             header: "Container",
             formatter: ({ row }: any) => (
-              <span className="text-white">{row.container}</span>
+              <span className="text-ds-text">{row.container}</span>
             ),
           },
           {
             key: "accessMode",
             header: "Access Mode",
             formatter: ({ row }: any) => (
-              <span className="uppercase text-white">{row.accessMode}</span>
+              <span className="uppercase text-ds-text">{row.accessMode}</span>
             ),
           },
           {
             key: "type",
             header: "Type",
             formatter: ({ row }: any) => (
-              <span className="text-white">{row.type}</span>
+              <span className="text-ds-text">{row.type}</span>
             ),
           },
           {
             key: "scope",
             header: "Scope",
             formatter: ({ row }: any) => (
-              <span className="text-white">{row.scope}</span>
+              <span className="text-ds-text">{row.scope}</span>
             ),
           },
           {
@@ -1166,7 +1167,7 @@ function MicroservicesList() {
               return (
                 <button
                   onClick={() => setSelectedVolume(row)}
-                  className="hover:text-red-600 hover:bg-white rounded"
+                  className="hover:text-ds-error hover:bg-ds-surface-raised rounded"
                 >
                   <DeleteOutlineIcon fontSize="small" />
                 </button>
@@ -1197,7 +1198,7 @@ function MicroservicesList() {
 
         if (!Array.isArray(envVars) || envVars.length === 0) {
           return (
-            <div className="text-sm text-gray-400">
+            <div className="text-sm text-ds-text-muted">
               No environment variables found for this microservice.
             </div>
           );
@@ -1214,7 +1215,7 @@ function MicroservicesList() {
             key: "keyName",
             header: "Key",
             formatter: ({ row }: any) => (
-              <span className="text-white">{row.keyName}</span>
+              <span className="text-ds-text">{row.keyName}</span>
             ),
           },
           {
@@ -1245,7 +1246,7 @@ function MicroservicesList() {
 
         if (!Array.isArray(extraHosts) || extraHosts.length === 0) {
           return (
-            <div className="text-sm text-gray-400">
+            <div className="text-sm text-ds-text-muted">
               No extra hosts found for this microservice.
             </div>
           );
@@ -1263,21 +1264,21 @@ function MicroservicesList() {
             key: "name",
             header: "Name",
             formatter: ({ row }: any) => (
-              <span className="text-white">{row.name}</span>
+              <span className="text-ds-text">{row.name}</span>
             ),
           },
           {
             key: "address",
             header: "Address",
             formatter: ({ row }: any) => (
-              <span className="text-white">{row.address}</span>
+              <span className="text-ds-text">{row.address}</span>
             ),
           },
           {
             key: "value",
             header: "Value",
             formatter: ({ row }: any) => (
-              <span className="text-white">{row.value}</span>
+              <span className="text-ds-text">{row.value}</span>
             ),
           },
         ];
@@ -1312,21 +1313,21 @@ function MicroservicesList() {
         return (
           <div className="space-y-2">
             <div className="flex justify-between items-center">
-              <h2 className="text-sm font-semibold text-gray-300">
+              <h2 className="text-sm font-semibold text-ds-text-muted">
                 {node?.id}
               </h2>
               <div className="flex space-x-2">
                 {dirtyEditors && (
                   <button
                     onClick={() => handleConfigPatch}
-                    className="hover:text-green-600 hover:bg-white rounded"
+                    className="hover:text-ds-success hover:bg-ds-surface-raised rounded"
                   >
                     <EditOutlinedIcon fontSize="small" />
                   </button>
                 )}
                 <button
                   onClick={() => handleConfigDelete}
-                  className="hover:text-green-600 hover:bg-white rounded"
+                  className="hover:text-ds-success hover:bg-ds-surface-raised rounded"
                 >
                   <DeleteOutlineIcon fontSize="small" />
                 </button>
@@ -1368,8 +1369,8 @@ function MicroservicesList() {
   ];
 
   return (
-    <div className=" bg-gray-900 text-white p-4">
-      <h1 className="text-2xl font-bold mb-4 text-white border-b border-gray-700 pb-2">
+    <div className=" bg-ds-bg text-ds-text p-4">
+      <h1 className="text-2xl font-bold mb-4 text-ds-text border-b border-ds-border pb-2">
         Microservices List
       </h1>
       <CustomDataTable

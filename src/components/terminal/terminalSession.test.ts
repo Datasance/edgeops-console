@@ -5,6 +5,7 @@ import {
   isTerminalViewportMeasurable,
   resizeControlPayload,
   takeExecStatusNotice,
+  execStatusLabel,
 } from "./terminalSession";
 
 describe("terminal session geometry", () => {
@@ -62,5 +63,19 @@ describe("terminal session geometry", () => {
     expect(isSafeTerminalLink("javascript:alert(1)")).toBe(false);
     expect(isSafeTerminalLink("file:///etc/passwd")).toBe(false);
     expect(isSafeTerminalLink("not a url")).toBe(false);
+  });
+});
+
+describe("execStatusLabel", () => {
+  it("shows Edgelet wording for controller notices", () => {
+    expect(
+      execStatusLabel(
+        "Waiting for agent connection. Interactive exec will begin once the agent connects.",
+      ),
+    ).toContain("Edgelet");
+    expect(execStatusLabel("Agent connected. Interactive exec is ready.")).toBe(
+      "Edgelet connected. Interactive exec is ready.",
+    );
+    expect(execStatusLabel("other")).toBe("other");
   });
 });

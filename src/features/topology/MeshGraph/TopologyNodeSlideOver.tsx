@@ -64,7 +64,7 @@ export default function TopologyNodeSlideOver({
 
     if (detail.iofogUuid) {
       baseFields.push({
-        label: "Agent",
+        label: "Edgelet",
         render: () => (
           <ResourceLink path="/nodes/list" query={{ agentId: detail.iofogUuid! }}>
             {detail.fogName ?? detail.iofogUuid}

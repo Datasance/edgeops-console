@@ -101,7 +101,7 @@ const VersionCommandModal: React.FC<VersionCommandModalProps> = ({
               </div>
 
               <div className="mb-4 text-sm text-ds-text-subtle">
-                Agent: <strong>{nodeName}</strong>
+                Edgelet: <strong>{nodeName}</strong>
                 {currentVersion ? (
                   <>
                     {" "}
