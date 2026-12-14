@@ -2,7 +2,7 @@ import React from "react";
 import { formatDistanceToNow, format } from "date-fns";
 import ResourceLink from "@/components/ui/ResourceLink";
 import CustomDataTable from "@/components/ui/CustomDataTable";
-import { formatArchitectureLabel, getTextColor } from "@/lib/formatting";
+import { formatArchitectureLabel } from "@/lib/formatting";
 import {
   displayOrDash,
   HostCpuMetricBar,
@@ -18,6 +18,7 @@ import {
   isResourceViolation,
 } from "@/lib/formatting/resourceMetrics";
 import { StatusColor, StatusType } from "@/lib/constants/Enums/StatusColor";
+import { badgeClass, badgeClassForColor } from "@/lib/constants/Enums/statusBadge";
 import { BadgeList } from "@/AccessControl/utils/badgeHelpers";
 import { formatAgentDuration } from "./formatAgentDuration";
 import { PlatformStatusBadge, ReconcileActionControl } from "@/lib/platformReconcile";
@@ -102,14 +103,9 @@ export const buildAgentSlideOverFields = (
       render: (row: any) => {
         const bgColor =
           StatusColor[row.daemonStatus as StatusType] ?? "#9CA3AF";
-        const textColor = getTextColor(bgColor);
         return (
           <span
-            className="px-2 py-1 rounded-full text-xs font-semibold"
-            style={{
-              backgroundColor: bgColor,
-              color: textColor,
-            }}
+            className={badgeClassForColor(bgColor)}
           >
             {formatStatusLabel(row.daemonStatus)}
           </span>
@@ -204,14 +200,9 @@ export const buildAgentSlideOverFields = (
       render: (row: any) => {
         const bgColor =
           StatusColor[row.securityStatus as StatusType] ?? "#9CA3AF";
-        const textColor = getTextColor(bgColor);
         return (
           <span
-            className="px-2 py-1 rounded-full text-xs font-semibold"
-            style={{
-              backgroundColor: bgColor,
-              color: textColor,
-            }}
+            className={badgeClassForColor(bgColor)}
           >
             {row.securityStatus}
           </span>
@@ -823,15 +814,11 @@ export const buildAgentSlideOverFields = (
           "N/A"
         ) : (
           <span
-            className="px-2 py-1 rounded-full text-xs font-semibold"
-            style={{
-              backgroundColor: row.controlPlaneQuiesced ? "#F59E0B" : "#10B981",
-              color: getTextColor(
-                row.controlPlaneQuiesced ? "#F59E0B" : "#10B981",
-              ),
-            }}
+            className={badgeClass(
+              row.controlPlaneQuiesced ? "warning" : "success",
+            )}
           >
-            {row.controlPlaneQuiesced.toString()}
+            {row.controlPlaneQuiesced ? "Yes" : "No"}
           </span>
         ),
     },
@@ -900,14 +887,9 @@ export const buildAgentSlideOverFields = (
                 ? StatusType.ACTIVE
                 : StatusType.INACTIVE;
               const bgColor = StatusColor[statusKey] ?? "#9CA3AF";
-              const textColor = getTextColor(bgColor);
               return (
                 <span
-                  className="px-2 py-1 rounded-full text-xs font-semibold"
-                  style={{
-                    backgroundColor: bgColor,
-                    color: textColor,
-                  }}
+                  className={badgeClassForColor(bgColor)}
                 >
                   {row.isActivated ? "Active" : "Inactive"}
                 </span>
@@ -987,14 +969,9 @@ export const buildAgentSlideOverFields = (
             render: (row: any) => {
               const bgColor =
                 StatusColor[row.status as StatusType] ?? "#9CA3AF";
-              const textColor = getTextColor(bgColor);
               return (
                 <span
-                  className="px-2 py-1 rounded-full text-xs font-semibold"
-                  style={{
-                    backgroundColor: bgColor,
-                    color: textColor,
-                  }}
+                  className={badgeClassForColor(bgColor)}
                 >
                   {formatStatusLabel(row.status)}
                 </span>
@@ -1074,14 +1051,9 @@ export const buildAgentSlideOverFields = (
                 ? StatusType.ACTIVE
                 : StatusType.INACTIVE;
               const bgColor = StatusColor[statusKey] ?? "#9CA3AF";
-              const textColor = getTextColor(bgColor);
               return (
                 <span
-                  className="px-2 py-1 rounded-full text-xs font-semibold"
-                  style={{
-                    backgroundColor: bgColor,
-                    color: textColor,
-                  }}
+                  className={badgeClassForColor(bgColor)}
                 >
                   {row.isActivated ? "Active" : "Inactive"}
                 </span>
@@ -1167,14 +1139,9 @@ export const buildAgentSlideOverFields = (
             render: (row: any) => {
               const bgColor =
                 StatusColor[row.status as StatusType] ?? "#9CA3AF";
-              const textColor = getTextColor(bgColor);
               return (
                 <span
-                  className="px-2 py-1 rounded-full text-xs font-semibold"
-                  style={{
-                    backgroundColor: bgColor,
-                    color: textColor,
-                  }}
+                  className={badgeClassForColor(bgColor)}
                 >
                   {formatStatusLabel(row.status)}
                 </span>

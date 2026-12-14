@@ -15,7 +15,7 @@ import {
 } from "@/lib/constants/constants";
 import yaml from "js-yaml";
 import { StatusColor, StatusType } from "@/lib/constants/Enums/StatusColor";
-import { getTextColor } from "../../lib/formatting";
+import { badgeClassForColor } from "@/lib/constants/Enums/statusBadge";
 import { useLocation } from "react-router-dom";
 import ResourceLink from "@/components/ui/ResourceLink";
 import { useTerminal } from "@/app/providers";
@@ -337,14 +337,9 @@ function ApplicationList() {
           ? StatusType.ACTIVE
           : StatusType.INACTIVE;
         const bgColor = StatusColor[statusKey] ?? "#9CA3AF";
-        const textColor = getTextColor(bgColor);
         return (
           <span
-            className="px-2 py-1 rounded-full text-xs font-semibold"
-            style={{
-              backgroundColor: bgColor,
-              color: textColor,
-            }}
+            className={badgeClassForColor(bgColor)}
           >
             {row.isActivated ? "Active" : "Inactive"}
           </span>
@@ -376,14 +371,9 @@ function ApplicationList() {
           ? StatusType.ACTIVE
           : StatusType.INACTIVE;
         const bgColor = StatusColor[statusKey] ?? "#9CA3AF";
-        const textColor = getTextColor(bgColor);
         return (
           <span
-            className="px-2 py-1 rounded-full text-xs font-semibold"
-            style={{
-              backgroundColor: bgColor,
-              color: textColor,
-            }}
+            className={badgeClassForColor(bgColor)}
           >
             {row.isActivated ? "Active" : "Inactive"}
           </span>
@@ -394,13 +384,9 @@ function ApplicationList() {
       label: "System",
       render: (row: any) => (
         <span
-          className={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${
-            row.isSystem
-              ? "bg-blue-100 text-blue-800"
-              : "bg-ds-surface-raised text-ds-text"
-          }`}
+          className={row.isSystem ? "ds-badge ds-badge--info" : "ds-badge"}
         >
-          {row.isSystem ? "SYSTEM" : "USER"}
+          {row.isSystem ? "System" : "User"}
         </span>
       ),
     },
@@ -460,13 +446,13 @@ function ApplicationList() {
             <div className="flex flex-wrap items-center gap-2 mb-2">
               <span className="text-xs text-ds-text-muted">Access</span>
               <span
-                className={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${
+                className={
                   natsAccess === true
-                    ? "bg-ds-success/30 text-ds-success"
+                    ? "ds-badge ds-badge--success"
                     : natsAccess === false
-                      ? "bg-ds-error/30 text-ds-error"
-                      : "bg-ds-border-strong/40 text-ds-text-muted"
-                }`}
+                      ? "ds-badge ds-badge--error"
+                      : "ds-badge"
+                }
               >
                 {natsAccess === undefined
                   ? "N/A"

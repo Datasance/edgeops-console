@@ -10,7 +10,7 @@ import {
   HostDiskFsMetricBar,
   HostMemoryMetricBar,
 } from "@/components/ui/EdgeletHostMetricCells";
-import { formatArchitectureLabel, getTextColor } from "../../lib/formatting";
+import { formatArchitectureLabel } from "../../lib/formatting";
 import {
   formatCpuCoresWithLimit,
   formatDecimalGbPair,
@@ -18,13 +18,13 @@ import {
   isResourceViolation,
 } from "@/lib/formatting/resourceMetrics";
 import { StatusColor, StatusType } from "@/lib/constants/Enums/StatusColor";
+import { badgeClassForColor } from "@/lib/constants/Enums/statusBadge";
 import { useUnifiedYamlUpload } from "../../hooks/useUnifiedYamlUpload";
 import { formatStatusLabel } from "@/lib/formatting/statusLabel";
 
 function EdgeletStatusCell({ row }: { row: any }) {
   const statusKey = row.daemonStatus;
   const bgColor = StatusColor[statusKey as StatusType] ?? "#9CA3AF";
-  const textColor = getTextColor(bgColor);
   const violations = [
     isResourceViolation(row.cpuViolation) && "CPU",
     isResourceViolation(row.memoryViolation) && "Memory",
@@ -34,11 +34,7 @@ function EdgeletStatusCell({ row }: { row: any }) {
   return (
     <div className="flex items-center gap-1.5 flex-wrap">
       <span
-        className="px-2 py-1 rounded-full text-xs font-semibold"
-        style={{
-          backgroundColor: bgColor,
-          color: textColor,
-        }}
+        className={badgeClassForColor(bgColor)}
       >
         {formatStatusLabel(row.daemonStatus)}
       </span>

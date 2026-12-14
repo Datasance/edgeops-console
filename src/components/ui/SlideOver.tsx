@@ -190,7 +190,7 @@ const SlideOver = <T,>({
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="fixed inset-0 bg-black/50 transition-opacity z-[100]" />
+          <div className="fixed inset-0 bg-[var(--console-scrim)] transition-opacity z-[100]" />
         </Transition.Child>
 
         <div className="fixed inset-0 overflow-hidden z-[100]">
@@ -206,7 +206,7 @@ const SlideOver = <T,>({
                 leaveTo="translate-x-full"
               >
                 <Dialog.Panel
-                  className="pointer-events-auto h-full max-h-screen bg-ds-surface text-ds-text shadow-xl overflow-y-auto relative flex flex-col z-[100]"
+                  className="pointer-events-auto h-full max-h-screen bg-ds-surface text-ds-text border-l border-ds-border shadow-[var(--ds-shadow-overlay)] overflow-y-auto relative flex flex-col z-[100]"
                   style={{ width: `${width}px` }}
                 >
                   <div

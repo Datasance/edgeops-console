@@ -20,7 +20,7 @@ import {
   capturePostLoginRedirect,
   consumePostLoginRedirect,
   getHashRoute,
-  resolvePostLoginRoute,
+  resolveSessionStartRoute,
 } from "./auth/postLoginRedirect";
 import {
   AuthProvider,
@@ -67,8 +67,12 @@ function AppShell() {
       return;
     }
     redirectedRef.current = true;
-    const target = resolvePostLoginRoute(user.profile, pendingRef.current);
     const current = getHashRoute();
+    const target = resolveSessionStartRoute(
+      user.profile,
+      pendingRef.current,
+      current,
+    );
     if (current !== target) {
       window.location.hash = `#${target.replace(/^\//, "")}`;
     }

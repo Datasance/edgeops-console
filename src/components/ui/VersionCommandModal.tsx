@@ -74,7 +74,7 @@ const VersionCommandModal: React.FC<VersionCommandModalProps> = ({
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="fixed inset-0 bg-black/50 z-[110]" />
+          <div className="fixed inset-0 bg-[var(--console-scrim)] z-[110]" />
         </Transition.Child>
 
         <div className="fixed inset-0 flex items-center justify-center p-4 z-[110]">

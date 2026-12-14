@@ -1,4 +1,4 @@
-import React, { Fragment, useState, useRef, useEffect } from "react";
+import React, { Fragment, useState, useRef, useEffect, useId } from "react";
 import { Transition } from "@headlessui/react";
 import {
   X as XMarkIcon,
@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import UnsavedChangesModal from "@/components/ui/UnsavedChangesModal";
+import { setDrawerHeight } from "./drawerHeight";
 
 type DrawerTab = {
   id: string;
@@ -85,28 +86,13 @@ const ResizableBottomDrawer = ({
   const isResizing = useRef(false);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
 
-  // Update CSS variable for drawer height
+  // Publish this drawer's height so the page above shrinks; always clear it
+  // on close and on unmount (parents unmount the drawer with its last tab).
+  const drawerId = useId();
   useEffect(() => {
-    if (open) {
-      document.documentElement.style.setProperty(
-        "--terminal-drawer-height",
-        `${height}px`,
-      );
-    } else {
-      document.documentElement.style.setProperty(
-        "--terminal-drawer-height",
-        "0px",
-      );
-    }
-    return () => {
-      if (!open) {
-        document.documentElement.style.setProperty(
-          "--terminal-drawer-height",
-          "0px",
-        );
-      }
-    };
-  }, [open, height]);
+    setDrawerHeight(drawerId, open ? height : null);
+  }, [drawerId, open, height]);
+  useEffect(() => () => setDrawerHeight(drawerId, null), [drawerId]);
 
   const startResizing = () => {
     if (!minimized) isResizing.current = true;
@@ -195,16 +181,23 @@ const ResizableBottomDrawer = ({
                   height: "100%",
                   width: "100%",
                   borderLeft: leftOffset > 0 ? "1px solid var(--ds-border)" : "none",
+                  borderTop: "1px solid var(--ds-border-strong)",
                   backgroundColor: "var(--ds-surface)",
-                  boxShadow:
-                    "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)",
                 }}
               >
                 {!minimized && (
                   <div
-                    className="w-full h-3 cursor-row-resize bg-ds-surface-raised"
+                    className="group flex h-3 w-full shrink-0 cursor-row-resize items-center justify-center bg-ds-bg-subtle"
                     onMouseDown={startResizing}
-                  />
+                    role="separator"
+                    aria-orientation="horizontal"
+                    aria-label="Resize panel"
+                  >
+                    <span
+                      className="h-1 w-10 rounded-full bg-ds-border-strong group-hover:bg-ds-accent"
+                      aria-hidden="true"
+                    />
+                  </div>
                 )}
 
                 <div className="flex items-center justify-between border-b border-ds-border">

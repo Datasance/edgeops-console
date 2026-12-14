@@ -35,7 +35,7 @@ const StableYamlTab: React.FC<StableYamlTabProps> = ({
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#1a1a1a",
+          backgroundColor: "var(--console-code-bg)",
         }}
       >
         <div className="text-ds-text-muted">Starting YAML editor...</div>

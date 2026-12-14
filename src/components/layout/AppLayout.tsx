@@ -164,7 +164,7 @@ export default function AppLayout() {
               isMenuOpen ? (
                 <>
                   <div
-                    className="fixed inset-0 z-40 bg-black/60"
+                    className="fixed inset-0 z-40 bg-[var(--console-scrim)]"
                     aria-hidden="true"
                     onClick={() => setIsMenuOpen(false)}
                   />
