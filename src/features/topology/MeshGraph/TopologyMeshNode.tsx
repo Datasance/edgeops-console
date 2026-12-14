@@ -28,7 +28,7 @@ function roleBadgeClass(role: string, layer: TopologyLayer): string {
   if (layer === "router") {
     if (role === "default") return "bg-cyan-500/30 text-cyan-100";
     if (role === "interior") return "bg-amber-500/30 text-amber-100";
-    return "bg-blue-500/30 text-blue-100";
+    return "bg-ds-brand/30 text-blue-100";
   }
   if (role === "hub") return "bg-purple-500/30 text-purple-100";
   if (role === "server") return "bg-violet-500/30 text-violet-100";
@@ -74,7 +74,7 @@ function TopologyMeshNodeComponent({ data }: NodeProps) {
           : "min-w-[140px] max-w-[180px] px-3 py-2",
         isHub
           ? "border-cyan-400/50 bg-gradient-to-br from-cyan-500/20 to-teal-600/20"
-          : "border-gray-600/60 bg-gray-900/90",
+          : "border-ds-border-strong/60 bg-ds-bg/90",
         selected ? "ring-2 ring-white/80 scale-105" : "",
         searchMatch ? "ring-2 ring-amber-300/80" : "",
         (highlighted || hovered) && !searchMatch ? "ring-2 ring-cyan-300/60" : "",
@@ -99,7 +99,7 @@ function TopologyMeshNodeComponent({ data }: NodeProps) {
               />
             ) : null}
             <div
-              className={`truncate font-semibold text-white ${isOverview ? "text-[9px]" : "text-xs"}`}
+              className={`truncate font-semibold text-ds-text ${isOverview ? "text-[9px]" : "text-xs"}`}
               title={title}
             >
               {title}
@@ -123,7 +123,7 @@ function TopologyMeshNodeComponent({ data }: NodeProps) {
             </div>
           ) : null}
           {isDetail && node.host ? (
-            <div className="mt-1 truncate text-[10px] text-gray-400" title={node.host}>
+            <div className="mt-1 truncate text-[10px] text-ds-text-muted" title={node.host}>
               {node.host}
             </div>
           ) : null}

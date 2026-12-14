@@ -719,16 +719,16 @@ function TopologyGraphInner({
         maxZoom={2}
         onlyRenderVisibleElements
         proOptions={{ hideAttribution: true }}
-        className="bg-gray-950/40"
+        className="bg-ds-bg/40"
       >
         <ZoomWatcher onZoomChange={setZoom} />
         <Background gap={20} size={1} color="#334155" />
         <Controls
           showInteractive={false}
-          className="!bg-gray-900/90 !border-gray-700 !shadow-lg [&>button]:!border-gray-700 [&>button]:!bg-gray-800 [&>button]:!text-white [&>button:hover]:!bg-gray-700"
+          className="!bg-ds-bg/90 !border-ds-border !shadow-lg [&>button]:!border-ds-border [&>button]:!bg-ds-surface [&>button]:!text-ds-text [&>button:hover]:!bg-ds-surface-raised"
         />
         <MiniMap
-          className="!bg-gray-900/80 !border-gray-700"
+          className="!bg-ds-bg/80 !border-ds-border"
           nodeColor={(node) => {
             if (node.type === "topologyCluster") {
               return "#7c3aed";
@@ -749,11 +749,11 @@ function TopologyGraphInner({
         <button
           type="button"
           onClick={handleResetLayout}
-          className="rounded-lg border border-gray-700 bg-gray-900/90 px-3 py-1.5 text-xs text-gray-200 shadow-lg hover:bg-gray-800"
+          className="rounded-lg border border-ds-border bg-ds-bg/90 px-3 py-1.5 text-xs text-ds-text shadow-lg hover:bg-ds-surface-raised"
         >
           Reset layout
         </button>
-        <span className="rounded-lg border border-gray-700/60 bg-gray-900/70 px-2 py-1 text-[10px] uppercase tracking-wide text-gray-400">
+        <span className="rounded-lg border border-ds-border/60 bg-ds-bg/70 px-2 py-1 text-[10px] uppercase tracking-wide text-ds-text-muted">
           Free drag · {zoomLevel}
         </span>
       </div>

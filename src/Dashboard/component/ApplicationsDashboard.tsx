@@ -121,8 +121,8 @@ const ApplicationDashboard = ({ applications, title }: any) => {
     return <div>Loading charts...</div>;
 
   return (
-    <div className="bg-gray-800 p-6 rounded-xl">
-      <h1 className="text-3xl font-bold text-white mb-6 text-start">
+    <div className="bg-ds-surface p-6 rounded-xl">
+      <h1 className="text-3xl font-bold text-ds-text mb-6 text-start">
         {`${applications?.length} ${title}${applications?.length > 1 ? "s" : ""}`}
       </h1>
 

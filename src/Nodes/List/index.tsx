@@ -19,6 +19,7 @@ import {
 } from "@/lib/formatting/resourceMetrics";
 import { StatusColor, StatusType } from "@/lib/constants/Enums/StatusColor";
 import { useUnifiedYamlUpload } from "../../hooks/useUnifiedYamlUpload";
+import { formatStatusLabel } from "@/lib/formatting/statusLabel";
 
 function EdgeletStatusCell({ row }: { row: any }) {
   const statusKey = row.daemonStatus;
@@ -39,11 +40,11 @@ function EdgeletStatusCell({ row }: { row: any }) {
           color: textColor,
         }}
       >
-        {row.daemonStatus}
+        {formatStatusLabel(row.daemonStatus)}
       </span>
       {violations.length > 0 ? (
         <span
-          className="inline-flex items-center text-amber-400"
+          className="inline-flex items-center text-ds-warning"
           title={`Limit violation: ${violations.join(", ")}`}
         >
           <AlertTriangle className="w-3.5 h-3.5" aria-hidden />
@@ -99,7 +100,7 @@ function NodesList() {
       header: "Name",
       render: (row: any) => (
         <div
-          className="cursor-pointer text-blue-400 hover:underline"
+          className="cursor-pointer text-ds-link hover:underline"
           onClick={() => handleRowClick(row)}
         >
           {row.name}
@@ -115,7 +116,7 @@ function NodesList() {
       key: "host",
       header: "Host",
       render: (row: any) => (
-        <span className="text-xs text-gray-300 whitespace-nowrap">
+        <span className="text-xs text-ds-text-muted whitespace-nowrap">
           {displayOrDash(row.host || row.ipAddress)}
         </span>
       ),
@@ -124,14 +125,14 @@ function NodesList() {
       key: "systemOs",
       header: "Host OS",
       render: (row: any) => (
-        <span className="text-xs text-gray-300">{displayOrDash(row.systemOs)}</span>
+        <span className="text-xs text-ds-text-muted">{displayOrDash(row.systemOs)}</span>
       ),
     },
     {
       key: "systemOsVersion",
       header: "OS Version",
       render: (row: any) => (
-        <span className="text-xs text-gray-300">
+        <span className="text-xs text-ds-text-muted">
           {displayOrDash(row.systemOsVersion)}
         </span>
       ),
@@ -142,10 +143,10 @@ function NodesList() {
       render: (row: any) => {
         const cpus = row.systemCpus;
         if (cpus == null || cpus === "") {
-          return <span className="text-xs text-gray-500">—</span>;
+          return <span className="text-xs text-ds-text-subtle">—</span>;
         }
         return (
-          <span className="text-xs text-gray-300 whitespace-nowrap">
+          <span className="text-xs text-ds-text-muted whitespace-nowrap">
             {cpus} {Number(cpus) === 1 ? "core" : "cores"}
           </span>
         );
@@ -160,7 +161,7 @@ function NodesList() {
       key: "cpuUsage",
       header: "Edgelet CPU Usage",
       render: (row: any) => (
-        <span className="text-xs text-gray-300 whitespace-nowrap">
+        <span className="text-xs text-ds-text-muted whitespace-nowrap">
           {formatCpuCoresWithLimit(row.cpuUsage, row.cpuLimit)}
         </span>
       ),
@@ -169,7 +170,7 @@ function NodesList() {
       key: "memoryUsage",
       header: "Edgelet Memory Usage",
       render: (row: any) => (
-        <span className="text-xs text-gray-300 whitespace-nowrap">
+        <span className="text-xs text-ds-text-muted whitespace-nowrap">
           {formatEdgeletMemory(row.memoryUsage, row.memoryLimit)}
         </span>
       ),
@@ -178,7 +179,7 @@ function NodesList() {
       key: "diskUsage",
       header: "Data Directory",
       render: (row: any) => (
-        <span className="text-xs text-gray-300 whitespace-nowrap">
+        <span className="text-xs text-ds-text-muted whitespace-nowrap">
           {formatDecimalGbPair(row.diskUsage, row.diskLimit)}
         </span>
       ),
@@ -215,8 +216,8 @@ function NodesList() {
   }, [data?.reducedAgents?.byName]);
 
   return (
-    <div className=" bg-gray-900 text-white p-4">
-      <h1 className="text-2xl font-bold mb-4 text-white border-b border-gray-700 pb-2">
+    <div className=" bg-ds-bg text-ds-text p-4">
+      <h1 className="text-2xl font-bold mb-4 text-ds-text border-b border-ds-border pb-2">
         Edgelet List
       </h1>
       <CustomDataTable

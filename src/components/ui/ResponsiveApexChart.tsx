@@ -7,6 +7,7 @@ import {
   currentThemeMode,
   readToken,
 } from "@/lib/theme/tokens";
+import { useColorTheme } from "@/hooks/useColorTheme";
 
 /** dds defaults under every chart; a chart's own options win. */
 export function ddsChartDefaults(): ApexChartProps["options"] {
@@ -36,9 +37,12 @@ export default function ResponsiveApexChart({
   options,
   ...chartProps
 }: ResponsiveApexChartProps) {
+  const [theme] = useColorTheme();
   const mergedOptions = React.useMemo(
     () => merge({}, ddsChartDefaults(), options),
-    [options],
+    // theme: re-read the dds tokens after a theme switch
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [options, theme],
   );
   const containerRef = React.useRef<HTMLDivElement>(null);
   const [width, setWidth] = React.useState(0);

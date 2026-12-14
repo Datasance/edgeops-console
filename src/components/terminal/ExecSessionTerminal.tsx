@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { terminalTheme } from "@/lib/theme/tokens";
+import { useColorTheme } from "@/hooks/useColorTheme";
 import { Terminal } from "@xterm/xterm";
 import { FitAddon } from "@xterm/addon-fit";
 import { SearchAddon } from "@xterm/addon-search";
@@ -21,6 +22,7 @@ import {
   isTerminalViewportMeasurable,
   resizeControlPayload,
   takeExecStatusNotice,
+  execStatusLabel,
   TERMINAL_FONT_FAMILY,
   type TerminalSize,
 } from "./terminalSession";
@@ -269,6 +271,13 @@ const ExecSessionTerminal: React.FC<ExecSessionTerminalProps> = ({
     }
   };
 
+  const [colorTheme] = useColorTheme();
+  useEffect(() => {
+    if (termRef.current) {
+      termRef.current.options.theme = terminalTheme();
+    }
+  }, [colorTheme]);
+
   // Initialize terminal (always, even when waiting for debugger)
   useEffect(() => {
     if (termRef.current) {
@@ -492,7 +501,7 @@ const ExecSessionTerminal: React.FC<ExecSessionTerminalProps> = ({
         return;
       }
       if (status) {
-        setBanner(status);
+        setBanner(execStatusLabel(status));
       }
     };
 
