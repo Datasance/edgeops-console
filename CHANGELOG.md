@@ -8,6 +8,8 @@ Releases before 1.1.0 are in the git tags and their commit history.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-16
+
 ### Added
 
 - An SBOM: `make sbom` writes `SBOM.md`, `LICENSE-3RD-PARTY.md`, `sbom.cdx.json` (CycloneDX 1.6) and `sbom.spdx.json` (SPDX 2.3) from `sbom.json` with license-gen v1.0.0. They cover the npm packages in `package-lock.json` and the vendored Geist fonts. CI runs `make sbom-check`, which fails when the files are stale. It needs Go and `node_modules`.
@@ -108,7 +110,8 @@ Releases before 1.1.0 are in the git tags and their commit history.
 - The Edgelet node panel shows **Created** from the Controller's `createdAt`.
 - The bottom drawer labels a microservice template deploy correctly.
 
-[Unreleased]: https://github.com/Datasance/edgeops-console/compare/v1.1.4...develop
+[Unreleased]: https://github.com/Datasance/edgeops-console/compare/v1.2.0...develop
+[1.2.0]: https://github.com/Datasance/edgeops-console/compare/v1.1.4...v1.2.0
 [1.1.4]: https://github.com/Datasance/edgeops-console/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/Datasance/edgeops-console/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/Datasance/edgeops-console/compare/v1.1.1...v1.1.2
