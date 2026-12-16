@@ -31,6 +31,7 @@ docs/user-guide/            user guide
 - YAML `apiVersion`: export and display use the flavour's canonical group; import accepts both `datasance.com/v3` and `iofog.org/v3`. Constants are in `src/lib/constants/`.
 - The app reads only the documented `window.controllerConfig` contract (`publicUrl`, `auth.*`). Don't add new runtime config without a matching Controller change.
 - Bump the version in `package.json` for releases only; the Controller pins the console version it embeds.
+- After changing `package-lock.json` or the vendored fonts, run `make sbom` (needs Go and `npm ci --legacy-peer-deps`) and commit the four SBOM files; CI runs `make sbom-check`.
 - Comments and UI text stay in product terms.
 
 ## Security

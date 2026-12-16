@@ -8,6 +8,10 @@ Releases before 1.1.0 are in the git tags and their commit history.
 
 ## [Unreleased]
 
+### Added
+
+- An SBOM: `make sbom` writes `SBOM.md`, `LICENSE-3RD-PARTY.md`, `sbom.cdx.json` (CycloneDX 1.6) and `sbom.spdx.json` (SPDX 2.3) from `sbom.json` with license-gen v1.0.0. They cover the npm packages in `package-lock.json` and the vendored Geist fonts. CI runs `make sbom-check`, which fails when the files are stale. It needs Go and `node_modules`.
+
 ### Security
 
 - `semver` updated to 6.3.2 in the development tooling to fix advisory GHSA-rfgr-cjwv-66j6. The built console is not affected.
