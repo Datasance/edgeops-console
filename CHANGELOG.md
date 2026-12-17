@@ -8,6 +8,10 @@ Releases before 1.1.0 are in the git tags and their commit history.
 
 ## [Unreleased]
 
+### Changed
+
+- User guide: every screenshot is retaken on 1.2.0. The text matches it: Edgelet wording, Sign out, the colour theme switch, MFA setup and the password step at first sign-in, and the Controller unreachable banner. New images show the log drawer, the Edgelet shell, the delete dialogs and the detail panels that had none.
+
 ## [1.2.0] - 2026-12-16
 
 ### Added
