@@ -47,7 +47,7 @@ export function resizeControlPayload(cols: number, rows: number): string {
 }
 
 const EXEC_STATUS_NOTICES = [
-  "Waiting for agent connection. Interactive exec will begin once the agent connects.",
+  "Waiting for the Edgelet to connect. Interactive exec starts once it connects.",
   "Agent connected. Interactive exec is ready.",
 ] as const;
 
