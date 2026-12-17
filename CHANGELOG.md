@@ -26,6 +26,7 @@ Releases before 1.1.0 are in the git tags and their commit history.
 
 - The ioFog flavour shows the ioFog wordmark on the sign-in pages, not the logomark.
 - The sidebar shows the console's own version. It used to show a version reported by the Controller, with a doubled "v" (for example "vv1.0.10").
+- Confirm buttons in dialogs are visible again in both themes. Restart, Rebuild, Start, Stop, Upgrade and Rollback (Edgelets, microservices, applications), Create and Save (users, groups), Close (password reset) and Attach and Detach (volume mounts, runtime classes, models, knowledge) had no background, so their text matched the dialog. Start now uses the primary colour instead of red. The All Apps, User Apps and System Apps filters on NATS users are readable when not selected, and the disabled Continue button in the version dialog uses the dds disabled style.
 
 ### Changed
 
