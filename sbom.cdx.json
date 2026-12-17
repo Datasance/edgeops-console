@@ -17355,31 +17355,6 @@
       "version": "2.3.2"
     },
     {
-      "bom-ref": "pkg:npm/picomatch@4.0.4",
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "40ff3c0402af31a9bfdcdc47eaf8f6a36d51e8c8f165401dea7970012fe99c6bcdf4854ba1c2c7c46608cc5860e9f510fb9b61e8fe1dbf8796f635f70d2223ec"
-        }
-      ],
-      "licenses": [
-        {
-          "expression": "MIT"
-        }
-      ],
-      "name": "picomatch",
-      "properties": [
-        {
-          "name": "edgeops-console:closures",
-          "value": "npm"
-        }
-      ],
-      "purl": "pkg:npm/picomatch@4.0.4",
-      "scope": "required",
-      "type": "library",
-      "version": "4.0.4"
-    },
-    {
       "bom-ref": "pkg:npm/possible-typed-array-names@1.1.0",
       "hashes": [
         {
@@ -21155,11 +21130,11 @@
       "version": "6.0.3"
     },
     {
-      "bom-ref": "pkg:npm/vite@7.3.7",
+      "bom-ref": "pkg:npm/vite@7.3.8",
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "0071334ce44c6e2effeda5e9ef0eca679f8309475278bb09cf482b63cc47a5cf431dd61bd2f42ee83a897e6dad3b0de00c4c4d80f8272535f133ab326051da08"
+          "content": "ded4e2efc3002a1564f61f986555cc43c3ce9a7789b84f7b4143c05ad260847ce11fb040ca2a90382d8a661d4358eb2efd4481d9c4578739cf07269a6ef6177f"
         }
       ],
       "licenses": [
@@ -21174,10 +21149,10 @@
           "value": "npm"
         }
       ],
-      "purl": "pkg:npm/vite@7.3.7",
+      "purl": "pkg:npm/vite@7.3.8",
       "scope": "optional",
       "type": "library",
-      "version": "7.3.7"
+      "version": "7.3.8"
     },
     {
       "bom-ref": "pkg:npm/vitest@4.1.12",
@@ -22259,7 +22234,6 @@
         "pkg:npm/pathe@2.0.3",
         "pkg:npm/picocolors@1.1.1",
         "pkg:npm/picomatch@2.3.2",
-        "pkg:npm/picomatch@4.0.4",
         "pkg:npm/postcss@8.5.29",
         "pkg:npm/pretty-bytes@6.1.1",
         "pkg:npm/pretty-ms@10.0.0",
@@ -22389,7 +22363,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:2f42800e-8069-5e85-9a27-499752ed7c4c",
+  "serialNumber": "urn:uuid:d483770a-0280-50f8-95da-f3b503e61cd2",
   "specVersion": "1.6",
   "version": 1
 }

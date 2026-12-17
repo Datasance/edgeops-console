@@ -474,7 +474,6 @@ Components:
 - language-tags@1.0.9 (MIT)
 - natural-compare@1.4.0 (MIT)
 - node-addon-api@7.1.1 (MIT)
-- picomatch@4.0.4 (MIT)
 - stackback@0.0.2 (MIT)
 
 Standard SPDX identifier. Module copies of this license are included under their own text when the module ships a LICENSE file.
@@ -16545,7 +16544,7 @@ SOFTWARE.
 
 Components:
 
-- vite@7.3.7 (MIT)
+- vite@7.3.8 (MIT)
 
 ```
 # Vite core license
