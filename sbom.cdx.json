@@ -17355,6 +17355,31 @@
       "version": "2.3.2"
     },
     {
+      "bom-ref": "pkg:npm/picomatch@4.0.4",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "40ff3c0402af31a9bfdcdc47eaf8f6a36d51e8c8f165401dea7970012fe99c6bcdf4854ba1c2c7c46608cc5860e9f510fb9b61e8fe1dbf8796f635f70d2223ec"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "picomatch",
+      "properties": [
+        {
+          "name": "edgeops-console:closures",
+          "value": "npm"
+        }
+      ],
+      "purl": "pkg:npm/picomatch@4.0.4",
+      "scope": "required",
+      "type": "library",
+      "version": "4.0.4"
+    },
+    {
       "bom-ref": "pkg:npm/possible-typed-array-names@1.1.0",
       "hashes": [
         {
@@ -22234,6 +22259,7 @@
         "pkg:npm/pathe@2.0.3",
         "pkg:npm/picocolors@1.1.1",
         "pkg:npm/picomatch@2.3.2",
+        "pkg:npm/picomatch@4.0.4",
         "pkg:npm/postcss@8.5.29",
         "pkg:npm/pretty-bytes@6.1.1",
         "pkg:npm/pretty-ms@10.0.0",
@@ -22363,7 +22389,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:d483770a-0280-50f8-95da-f3b503e61cd2",
+  "serialNumber": "urn:uuid:d7d46ff6-c403-5833-9477-b299a090d6e4",
   "specVersion": "1.6",
   "version": 1
 }

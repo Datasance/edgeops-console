@@ -14,7 +14,7 @@ This file describes the **source tree** of the console: which npm packages `pack
 | optional | A development dependency: build, lint and test tooling. It is not shipped in the build. |
 | excluded | Not used here |
 
-Required 450, optional 426, excluded 0.
+Required 451, optional 426, excluded 0.
 
 ## Inventory
 
@@ -373,6 +373,7 @@ Required 450, optional 426, excluded 0.
 | pathe | 2.0.3 | MIT | npm |
 | picocolors | 1.1.1 | ISC | npm |
 | picomatch | 2.3.2 | MIT | npm |
+| picomatch | 4.0.4 | MIT | npm |
 | postcss | 8.5.29 | MIT | npm |
 | pretty-bytes | 6.1.1 | MIT | npm |
 | pretty-ms | 10.0.0 | MIT | npm |
