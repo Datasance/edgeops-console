@@ -22384,12 +22384,12 @@
         {
           "name": "license-gen",
           "type": "application",
-          "version": "1.0.0"
+          "version": "1.0.2"
         }
       ]
     }
   },
-  "serialNumber": "urn:uuid:d7d46ff6-c403-5833-9477-b299a090d6e4",
+  "serialNumber": "urn:uuid:cac5155f-07ed-5cdb-96dc-220baa8263d4",
   "specVersion": "1.6",
   "version": 1
 }
