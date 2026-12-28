@@ -34,11 +34,11 @@ describe("terminal session geometry", () => {
 
   it("lifts controller status lines out of the pty bytes", () => {
     const waiting = new TextEncoder().encode(
-      "Waiting for the Edgelet to connect. Interactive exec starts once it connects.\n",
+      "Waiting for agent connection. Interactive exec will begin once the agent connects.\n",
     );
     expect(takeExecStatusNotice(waiting)).toEqual({
       status:
-        "Waiting for the Edgelet to connect. Interactive exec starts once it connects.",
+        "Waiting for agent connection. Interactive exec will begin once the agent connects.",
       rest: new Uint8Array(),
     });
 
@@ -70,7 +70,7 @@ describe("execStatusLabel", () => {
   it("shows Edgelet wording for controller notices", () => {
     expect(
       execStatusLabel(
-        "Waiting for the Edgelet to connect. Interactive exec starts once it connects.",
+        "Waiting for agent connection. Interactive exec will begin once the agent connects.",
       ),
     ).toContain("Edgelet");
     expect(execStatusLabel("Agent connected. Interactive exec is ready.")).toBe(
