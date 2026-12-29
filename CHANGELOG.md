@@ -8,6 +8,11 @@ Releases before 1.1.0 are in the git tags and their commit history.
 
 ## [Unreleased]
 
+### Fixed
+
+- Buttons that were hard or impossible to read are readable in both colour themes: Save in the AI Model Catalog and AI Knowledge Catalog sections of a microservice, Save registry on a catalog microservice, Fetch Creds on a NATS user, and Export on the Events page. On the Events page, button text also stays readable while the pointer is over a button.
+- The two-factor authentication badge on My Account is readable in the light theme, and the hover colour of Generate random in the user form is readable in the dark theme.
+
 ## [1.2.1] - 2026-12-28
 
 ### Security
